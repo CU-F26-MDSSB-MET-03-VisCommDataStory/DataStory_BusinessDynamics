@@ -1,53 +1,42 @@
-# Visual Communication and Data Story Telling Playground
+# Germany's business dynamism: fewer start-ups, more closures?
 
-This is a template repository. You can make your own repos based on this template. 
+Data story project for **Visual Communication and Data Storytelling (MDSSB-MET-03)**, Constructor University, Fall 2026.
 
-## Get your playground ready
+**Team:** Pelin Kimiz, Mamata Thapa, Atul Garg, Daniel Karumanchi, Ahmet Efe Gelibolu
 
-1. Create your own playground repository from this template (Green Button top right). Give it a name like `VisComPlayground`. 
-2. Clone your repository to your computer. (Open Folder from Git)
-3. In TERMINAL: Type `quarto render` to produce the website. 
-4. Open the website in your browser by clicking on `_site/index.html`
-5. Explore the different HTML-page types in the HTML but also in their source type:
-    - A **report** in a typical article style with references, numbered figures, and crossreferences. 
-    - More **referencing** in the "Bibliograpy Example"
-    - A **slide deck** in the "Presentation"
-    - An example of **"Data Scrollytelling"** 
-6. The scripts `CountryBubbles.R` and `WarmingStripes.R` are files with code for producing Visuals. Make your own visuals, and develop a sense for what is needed for a great visual in a data story. 
+## What this project is about
 
-## Make your DataStory repo from here
+Germany is the EU's biggest economy, but in 2024 only 7.8% of its active enterprises were newly born, compared with 10.4% for the EU-27 overall. We look at how many businesses open and close in Germany, what kind of businesses people start, how long new businesses survive, and which sectors and company sizes drive this.
 
-The default delivery in **Visual Communication and Data Storytelling** is a repository with the 
+## Data
 
-- The **slide deck** of your data story in *narrative* form (Default reproducible format: Quarto Revealjs HTML)
-- The accompanying **report** of your data story in *news article* form (Default reproducible format: Quarto HTML)
+- **Eurostat, Business demography by size class and NACE Rev. 2 activity** (`bd_size`), 2021-2024
+  https://ec.europa.eu/eurostat/databrowser/view/bd_size/default/table?lang=en
+- **Eurostat, Business demography 2004-2020** (`bd_9bd_sz_cl_r2`), older version of the same data
+  https://ec.europa.eu/eurostat/databrowser/view/bd_9bd_sz_cl_r2/default/table?lang=en
+- Context: KfW-Gründungsmonitor 2026, Deutsche Bundesbank Monthly Report (March 2024), OECD Economic Survey of Germany (2025)
 
-Alternatively, a narrative scrollytelling part can replace the slide deck (Format: Quarto closeread-html)   
-Additionally a dashboard with interactive graphics for self exploration of readers
+Main variables: birth rate, death rate, survival rate (1-5 years), number of active enterprises.
+Breakdowns: country, year, sector (NACE), company size.
 
+## Repository structure
 
-### Step-by-step guide: How to make a minimal version from your DataStory
+```
+scripts/     Python code (data download and charts)
+data/        CSV files created by the scripts
+figures/     charts created by the scripts
+index.qmd    the report (news article form)
+presentation.qmd   the slide deck (narrative form)
+TASKS.md     who does what, and when
+```
 
+## How to run
 
-1. On GitHub: Create another repository from this template (Green Button top right). Name it `DataStory_KEYWORD`. Replace KEYWORD with one keyword describing your data story. 
-2. On GitHub: Add all team members as collaborators. Settings -> Collaborators -> Add people -> *Type in GitHub-name to add*
-    - If you chose to keep your repository private, you need to add the instructor as a collaborator for assessment! 
-4. On your computers: Clone the repository to your computer. (Open Folder from Git)
-5. On your computer: Remove 
-    - `bibliography-example.qmd`
-    - `CountryBubbles.R`
-    - `WarmingStripes.R`
-    - `scrollytelling.qmd`
-    - all files in `data/`
-6. Update in `_quarto.yml`: In `website:navbar:left:` remove the lines `bibliography-example.qmd` and `scrollytelling.qmd`. Enter the title of your Data Story 
-7. On bibliography: When you export your own bibliography file from Zotero save it in the same place as `Visual Communication and Data Storytelling.json`. Then go to `index.html` and replace the filename in the YAML `bibliography:`. Then you can delete the old `.json` file. 
-8. On `_extensions`: If you do not do a scrollytelling part you can delete this folder. 
-9. `quarto render` in TERMINAL to test if it works. 
-10. Remove this very text from `README.md` (this very file) and write some short basic info about what your repo is. 
-11. Source Control Pane: Commit all changes (including the deleted files), and push to GitHub
+```
+pip install pandas matplotlib requests
+python scripts/get_data.py      # downloads all data into data/
+python scripts/pitch_charts.py  # makes the first two charts
+quarto render
+```
 
-Now you have a simplified file structure for your Data Story. Start editing:
-
-- `index.qmd` with the basic structure of about your report, like title and authors. Remove all the text and put a draft for your structure. 
-- `presentation.qmd` with title and a first structure of `## HEADLINES` to specifiy some slides you want to have
-- Put your data in the data folder.
+Run the commands from the main folder of the repository. Then open `_site/index.html` in a browser.
