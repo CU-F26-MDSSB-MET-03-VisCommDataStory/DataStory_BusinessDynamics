@@ -11,9 +11,23 @@ format: revealjs
 
 <!-- Daniel -->
 
-## Insight 2: Side businesses
+## Insight 2: Side businesses 
 
 <!-- Pelin -->
+
+::: {.columns}
+
+::: {.column width="55%"}
+![](figures/fig2_kfw_side_businesses.png){width="100%"}
+:::
+
+::: {.column width="45%"}
+- **Dominance of side businesses:** 7 out of 10 new founders in 2025 started as a side business (*Nebenerwerb*).
+- **Growing trend:** Side-business founders increased from 65.3% (382,000) in 2024 to 70.0% (483,000) in 2025.
+- **Key takeaway:** Germans are not quitting entrepreneurship; they are reducing financial risk by keeping primary employment.
+:::
+
+:::
 
 ## Insight 3: Survival of new businesses
 

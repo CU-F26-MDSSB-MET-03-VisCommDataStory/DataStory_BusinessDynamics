@@ -33,6 +33,13 @@ We use Eurostat's business demography data [@eurostat_bd_size; @eurostat_bd_old]
 
 <!-- Owner: Pelin -->
 
+While official enterprise birth rates remain low, entrepreneurship in Germany is shifting rather than disappearing. According to the KfW-Gründungsmonitor, the majority of new business founders choose to start on a part-time basis (Nebenerwerb) to mitigate financial risk. In 2024, side businesses accounted for 65.3% (382,000) of all founders, a share that grew to 70.0% (483,000) in 2025. This preference for side businesses highlights a cautious entrepreneurial strategy in response to broader economic uncertainty.
+
+![KfW Founders in Germany (2024–2025): Dominance of Side Businesses](figures/fig2_kfw_side_businesses.png){#fig-side-businesses}
+
+*Note: Eurostat data counts active enterprises, whereas KfW data counts individuals starting a business.*
+
+
 ## Insight 3: Survival of new businesses
 
 <!-- Owner: Mamata -->
