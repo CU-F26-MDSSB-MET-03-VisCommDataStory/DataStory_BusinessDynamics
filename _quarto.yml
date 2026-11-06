@@ -1,5 +1,8 @@
 project:
   type: website
+  resources:
+    - figures/*.html
+    - figures/plotly.min.js
   render:
     - index.qmd
     - presentation.qmd

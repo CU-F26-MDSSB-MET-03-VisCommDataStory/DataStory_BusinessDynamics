@@ -33,10 +33,13 @@ TASKS.md     who does what, and when
 ## How to run
 
 ```
-pip install pandas matplotlib requests
-python scripts/get_data.py      # downloads all data into data/
-python scripts/pitch_charts.py  # makes the first two charts
-quarto render
+pip install pandas matplotlib requests plotly
+python scripts/get_data.py             # downloads all data into data/
+python scripts/pitch_charts.py         # insight 1 chart
+python scripts/insight2_chart.py       # insight 2 chart
+python scripts/insight3_survival.py    # insight 3 static charts
+python scripts/insight3_interactive.py # insight 3 interactive charts
+quarto preview
 ```
 
-Run the commands from the main folder of the repository. Then open `_site/index.html` in a browser.
+Run the commands from the main folder of the repository. Use `quarto preview` to see the interactive charts. Opening `_site/index.html` directly may not show them.

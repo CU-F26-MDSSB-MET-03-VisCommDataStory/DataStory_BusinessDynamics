@@ -29,9 +29,14 @@ format: revealjs
 
 :::
 
-## Insight 3: Survival of new businesses
 
-<!-- Mamata -->
+## New German businesses survive their first year less often than before
+
+![](figures/insight3_first_year_survival.png)
+
+::: {.notes}
+This chart shows how many new businesses are still active one year after they started. In the EU it stays at around 80 to 81 percent. In Germany it went down from 80.8 percent for businesses founded in 2021 to 77.2 percent for businesses founded in 2023. For the businesses founded in 2021, Germany was close to the EU after three years.
+:::
 
 ## Insight 4: Sectors
 
