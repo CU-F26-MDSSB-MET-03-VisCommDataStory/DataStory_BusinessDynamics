@@ -27,7 +27,13 @@ We use Eurostat's business demography data [@eurostat_bd_size; @eurostat_bd_old]
 
 <!-- Owner: Daniel -->
 
+Despite being the EU's biggest economy, Germany lags behind most European peers in new business creation. In 2024, newly born enterprises accounted for 7.8% of all active enterprises in Germany, compared with 10.4% across the EU-27 overall—a gap of 2.6 percentage points.
+
 ![Enterprise birth rate by country, 2024](figures/fig1_birth_rate_2024.png){#fig-birth-rate}
+
+At the same time, Germany's low start-up rate is accompanied by high business closures. While the EU-27 overall recorded more business openings than closures in 2024, Germany experienced a net loss of active enterprises as closures outpaced new start-ups. Eurostat marks Germany's 2024 values as a break in series and notes that 2024 death rates are provisional, so the latest gap should be interpreted with care.
+
+![Enterprise birth and death rates by country, 2024](figures/insight1_births_vs_deaths.png){#fig-birth-death-country}
 
 ## Insight 2: Side businesses
 

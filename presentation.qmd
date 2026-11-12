@@ -7,9 +7,15 @@ format: revealjs
 
 ## The EU's biggest economy, one of its lowest business birth rates
 
-## Insight 1: The birth rate gap
+## Germany's business birth rate is 2.6 percentage points below the EU average
 
-<!-- Daniel -->
+<!-- Insight 1: The birth rate gap (Daniel) -->
+
+![](figures/fig1_birth_rate_2024.png)
+
+::: {.notes}
+Germany is the largest economy in the European Union, yet it has one of the lowest enterprise birth rates. In 2024, only 7.8 percent of active businesses in Germany were newly founded, compared with 10.4 percent across the EU-27. That 2.6 percentage point gap puts Germany near the bottom of the EU ranking and sets up the core question of our story: why are so few businesses starting in Germany, and are closures outpacing new openings?
+:::
 
 ## Insight 2: Side businesses 
 
