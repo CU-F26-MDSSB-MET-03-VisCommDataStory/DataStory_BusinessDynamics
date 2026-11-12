@@ -67,6 +67,16 @@ Eurostat marks Germany's 2024 values as a break in series, so the latest drop sh
 
 <!-- Owner: Atul -->
 
+Germany's low birth rate is not caused by just one or two weak sectors. In 2024, Germany had fewer new businesses than the EU-27 in all 16 broad sectors. The gap is largest in manufacturing, where only 3.8% of active businesses were new (EU-27: 7.5%), and in health and social work (4.2% vs. 9.0%). In arts and entertainment and in hotels and restaurants, Germany was almost level with the EU [@eurostat_bd_size].
+
+![Enterprise birth rate by sector, Germany and EU-27, 2024](figures/insight4_birth_rate_by_sector.png){#fig-sector-birth-rate}
+
+At the same time, more businesses closed than opened in every sector in Germany. The biggest net losses were in energy supply (5.5 percentage points more closures than openings), arts and entertainment (4.3) and wholesale and retail trade (3.7). Even in education, the sector with the smallest gap, closures were slightly higher than openings [@eurostat_bd_size].
+
+![Enterprise birth and death rates by sector, Germany, 2024](figures/insight4_germany_births_vs_deaths.png){#fig-sector-net}
+
+Eurostat marks Germany's 2024 values as a break in series, and the 2024 death rates are provisional, so these numbers may still change.
+
 ## Insight 5: Company size
 
 <!-- Owner: Efe -->
@@ -86,6 +96,7 @@ python scripts/pitch_charts.py
 python scripts/insight2_chart.py
 python scripts/insight3_survival.py
 python scripts/insight3_interactive.py
+python scripts/insight4_sectors.py
 quarto render
 ```
 

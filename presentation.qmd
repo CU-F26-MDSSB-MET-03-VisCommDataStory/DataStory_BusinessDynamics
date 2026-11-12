@@ -38,9 +38,23 @@ format: revealjs
 This chart shows how many new businesses are still active one year after they started. In the EU it stays at around 80 to 81 percent. In Germany it went down from 80.8 percent for businesses founded in 2021 to 77.2 percent for businesses founded in 2023. For the businesses founded in 2021, Germany was close to the EU after three years.
 :::
 
-## Insight 4: Sectors
+## Germany has fewer new businesses than the EU in every sector
 
-<!-- Atul -->
+<!-- Insight 4: Sectors (Atul) -->
+
+![](figures/insight4_birth_rate_by_sector.png)
+
+::: {.notes}
+This chart compares the share of new businesses in each sector, Germany in blue and the EU in grey. Germany is lower in all 16 sectors. The biggest gaps are in manufacturing, 3.8 percent against 7.5 percent, and in health and social work, 4.2 against 9.0 percent. Only in arts and entertainment and in hotels and restaurants is Germany close to the EU.
+:::
+
+## In Germany, more businesses closed than opened in every sector
+
+![](figures/insight4_germany_births_vs_deaths.png)
+
+::: {.notes}
+Here blue is the share of businesses that opened and orange the share that closed in 2024. In every sector, orange is to the right of blue, so the number of businesses went down. The biggest losses are in energy supply, arts and entertainment, and trade. Germany's 2024 data is marked as a break in series and the death rates are provisional.
+:::
 
 ## Insight 5: Company size
 

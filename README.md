@@ -39,6 +39,7 @@ python scripts/pitch_charts.py         # insight 1 chart
 python scripts/insight2_chart.py       # insight 2 chart
 python scripts/insight3_survival.py    # insight 3 static charts
 python scripts/insight3_interactive.py # insight 3 interactive charts
+python scripts/insight4_sectors.py     # insight 4 charts
 quarto preview
 ```
 
