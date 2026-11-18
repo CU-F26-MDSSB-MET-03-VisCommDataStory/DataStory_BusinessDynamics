@@ -35,15 +35,30 @@ At the same time, Germany's low start-up rate is accompanied by high business cl
 
 ![Enterprise birth and death rates by country, 2024](figures/insight1_births_vs_deaths.png){#fig-birth-death-country}
 
-## Insight 2: Side businesses
+## Insight 2: The Counting Gap: KfW vs. Eurostat and the €22,000 Rule
 
 <!-- Owner: Pelin -->
 
-While official enterprise birth rates remain low, entrepreneurship in Germany is shifting rather than disappearing. According to the KfW-Gründungsmonitor, the majority of new business founders choose to start on a part-time basis (Nebenerwerb) to mitigate financial risk. In 2024, side businesses accounted for 65.3% (382,000) of all founders, a share that grew to 70.0% (483,000) in 2025. This preference for side businesses highlights a cautious entrepreneurial strategy in response to broader economic uncertainty.
+A major reason Germany appears to lag behind European peers like France in official business birth statistics lies in **how new businesses are defined and counted**. 
 
-![KfW Founders in Germany (2024–2025): Dominance of Side Businesses](figures/fig2_kfw_side_businesses.png){#fig-side-businesses}
+While Eurostat Business Demography only captures officially registered enterprises that exceed Germany's **€22,000 annual revenue threshold** (or employ staff), the **KfW Startup Monitor** (*KfW-Gründungsmonitor*) surveys individual founders directly, capturing both full-time founders (*Haupterwerb*) and part-time side ventures (*Nebenerwerb*).
 
-*Note: Eurostat data counts active enterprises, whereas KfW data counts individuals starting a business.*
+```{python}
+#| echo: false
+#| warning: false
+#| label: fig-kfw-eurostat
+#| fig-cap: "KfW Startup Monitor founders vs. Eurostat enterprise births in Germany, 2024 (interactive)"
+exec(open("scripts/insight2_chart.py", encoding="utf-8").read())
+```
+
+<p style="font-size: 0.85em; color: #666666; margin-top: -10px;">
+Source: KfW Research (2026) and Eurostat (2026b). Note: KfW counts individual founders, whereas Eurostat counts legal enterprise units.
+</p>
+
+* **A 333,000 Start-Up Gap:** In 2024, KfW recorded **585,000 people** starting a business in Germany, whereas Eurostat counted only **252,000 new enterprises**.
+* **Side Businesses Drive the Difference:** Roughly **65.3% (382,000)** of German founders start as a part-time side business (*Nebenerwerb*). Because most of these micro-ventures stay below the €22,000 threshold initially, they remain invisible in Eurostat's headline figures.
+* **Counting Less, Not Starting Less:** Comparing official EU metrics without accounting for this statistical threshold underestimates Germany's true entrepreneurial activity.
+
 
 
 ## Insight 3: Survival of new businesses
