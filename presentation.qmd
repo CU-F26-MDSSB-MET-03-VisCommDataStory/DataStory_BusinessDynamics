@@ -17,7 +17,7 @@ format: revealjs
 Germany is the largest economy in the European Union, yet it has one of the lowest enterprise birth rates. In 2024, only 7.8 percent of active businesses in Germany were newly founded, compared with 10.4 percent across the EU-27. That 2.6 percentage point gap puts Germany near the bottom of the EU ranking and sets up the core question of our story: why are so few businesses starting in Germany, and are closures outpacing new openings?
 :::
 
-## Insight 2: Counting less, not starting less
+## Insight 2: Side businesses drive most German start-ups
 
 <!-- Pelin -->
 
@@ -32,16 +32,16 @@ exec(open("scripts/insight2_chart.py", encoding="utf-8").read())
 :::
 
 ::: {.column width="36%"}
-<div style="font-size: 0.75em; margin-top: 1.2em; line-height: 1.4;">
+<div style="font-size: 0.74em; margin-top: 1.0em; line-height: 1.4;">
 
-* **The Counting Gap (2024):** KfW recorded **585,000 founders**, while Eurostat reported only **252,000 new businesses**.
+* **Side Businesses Dominate (2024):** **65.3% (382,000)** of KfW's **585,000 founders** started as a part-time side business (*Nebenerwerb*), vs. **34.7% (203,000)** full-time.
 
-* **The €22,000 Rule:** Ventures under **€22k/year** with no staff are excluded from official EU stats—missing most **side businesses (65.3% / 382k)**.
+* **The Counting Gap:** Eurostat recorded **252,090 enterprise births**—more than **332,000 below** KfW's founder count—and does not split full-time vs. part-time activity.
 
-* **Takeaway:** Germany isn't losing its start-up spirit; micro and part-time entrepreneurship simply goes uncounted.
+* **Unit Difference:** Eurostat counts legal firms (3 co-founders = **1 enterprise**), while KfW counts individuals (3 co-founders = **3 founders**).
 
-<p style="font-size: 0.85em; color: #666666; margin-top: 1.5em;">
-<em>Note: KfW surveys individual founders; Eurostat counts registered legal enterprises.</em>
+<p style="font-size: 0.85em; color: #666666; margin-top: 1.1em;">
+<em>Source: Eurostat (2024, flag: break in series) & KfW-Gründungsmonitor 2026 (full-time derived as total minus side business).</em>
 </p>
 
 </div>
@@ -70,10 +70,10 @@ Press Play to show 2021 to 2024. Red is Germany, blue is the EU. Germany is lowe
 
 ## In 2024, every German sector moved into the shrinking zone
 
-<iframe src="figures/insight4_sector_bubbles.html" width="100%" height="600" style="border:none;"></iframe>
+<iframe src="figures/insight4_sector_bubbles.html" width="900" height="680" style="border:none; transform:scale(0.86); transform-origin:top left;"></iframe>
 
 ::: {.notes}
-Each bubble is a sector. Bubbles in the red area had more closures than openings. Press Play: in 2021 and 2023, more than half of the sectors were growing. In 2024, all of them are in the red area. Click EU-27 to compare. Careful: the 2024 death rates are provisional and Germany's data has a break in series, so part of this jump may come from the data.
+Each bubble is a sector. Bubbles in the red area had more closures than openings. Press Play: in 2021 and 2023, more than half of the sectors were growing. In 2024, all of them are in the red area. The main sectors are in bold, and you can hover over any bubble for its numbers. Careful: the 2024 death rates are provisional and Germany's data has a break in series, so part of this jump may come from the data.
 :::
 
 ## Insight 5: France's start-up lead is made of one-person firms

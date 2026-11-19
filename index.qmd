@@ -35,29 +35,26 @@ At the same time, Germany's low start-up rate is accompanied by high business cl
 
 ![Enterprise birth and death rates by country, 2024](figures/insight1_births_vs_deaths.png){#fig-birth-death-country}
 
-## Insight 2: The Counting Gap: KfW vs. Eurostat and the €22,000 Rule
+## Insight 2: Side Businesses Drive Nearly Two-Thirds of German Start-Ups
 
-<!-- Owner: Pelin -->
-
-A major reason Germany appears to lag behind European peers like France in official business birth statistics lies in **how new businesses are defined and counted**. 
-
-While Eurostat Business Demography only captures officially registered enterprises that exceed Germany's **€22,000 annual revenue threshold** (or employ staff), the **KfW Startup Monitor** (*KfW-Gründungsmonitor*) surveys individual founders directly, capturing both full-time founders (*Haupterwerb*) and part-time side ventures (*Nebenerwerb*).
+While official Eurostat figures suggest low start-up activity in Germany, survey data from the **KfW-Gründungsmonitor** shows a large wave of entrepreneurial activity driven primarily by **part-time side businesses (*Nebenerwerb*)**—a segment that official enterprise birth statistics do not separately capture.
 
 ```{python}
 #| echo: false
 #| warning: false
 #| label: fig-kfw-eurostat
-#| fig-cap: "KfW Startup Monitor founders vs. Eurostat enterprise births in Germany, 2024 (interactive)"
+#| fig-cap: "KfW individual founders by activity type vs. Eurostat registered enterprise births in Germany, 2024 (interactive)"
 exec(open("scripts/insight2_chart.py", encoding="utf-8").read())
 ```
 
 <p style="font-size: 0.85em; color: #666666; margin-top: -10px;">
-Source: KfW Research (2026) and Eurostat (2026b). Note: KfW counts individual founders, whereas Eurostat counts legal enterprise units.
+Source: Eurostat (bd_size, 2024; flagged as break in series) and KfW Research (2026). Note: Eurostat counts legal enterprise units (a team of 3 co-founders counts as 1 enterprise); KfW counts individual founders (the same team counts as 3 founders). 2024 KfW full-time founders (203,000) are derived as all founders (585,000) minus side-business founders (382,000).
 </p>
 
-* **A 333,000 Start-Up Gap:** In 2024, KfW recorded **585,000 people** starting a business in Germany, whereas Eurostat counted only **252,000 new enterprises**.
-* **Side Businesses Drive the Difference:** Roughly **65.3% (382,000)** of German founders start as a part-time side business (*Nebenerwerb*). Because most of these micro-ventures stay below the €22,000 threshold initially, they remain invisible in Eurostat's headline figures.
-* **Counting Less, Not Starting Less:** Comparing official EU metrics without accounting for this statistical threshold underestimates Germany's true entrepreneurial activity.
+* **Side Businesses Lead German Start-Ups:** In 2024, KfW recorded **585,000 founders** in Germany, of whom **65.3% (382,000)** started on a part-time side basis (*Nebenerwerb*), compared with **34.7% (203,000)** starting full-time.
+* **Enterprises vs. Founders Gap:** In the same year, Eurostat reported **252,090 registered enterprise births**—less than half of KfW's founder count—and does not distinguish between full-time and side-business activity.
+* **Different Counting Units:** Part of the gap reflects how each source counts new ventures: if three people co-found a single company, Eurostat records **one legal enterprise**, whereas KfW counts **three individual founders**.
+* **Takeaway:** Looking solely at registered enterprise births understates grassroots entrepreneurship in Germany, where nearly two in three founders begin with a side business.
 
 
 
@@ -99,9 +96,9 @@ Enterprise birth rate by sector, Germany and EU-27, 2021-2024 (animated and inte
 The balance between openings and closures changed sharply in 2024. In 2021 and in 2023, more businesses opened than closed in 9 of the 16 German sectors. In 2024, more businesses closed than opened in every sector. The biggest net losses were in energy supply (5.5 percentage points more closures than openings), arts and entertainment (4.3) and wholesale and retail trade (3.7) [@eurostat_bd_size].
 
 ::: {#fig-sector-bubbles}
-<iframe src="figures/insight4_sector_bubbles.html" width="100%" height="780" style="border:none;"></iframe>
+<iframe src="figures/insight4_sector_bubbles.html" width="100%" height="680" style="border:none;"></iframe>
 
-Birth rate vs. death rate by sector, Germany and EU-27, 2021-2024 (animated and interactive)
+Birth rate vs. death rate by sector, Germany, 2021-2024 (animated and interactive)
 :::
 
 Death rates also went up in the EU-27 in 2024. The 2024 death rates are provisional, and Eurostat marks Germany's 2023 and 2024 values as a break in series. So part of the 2024 jump may come from changes in the data, not only from real closures. Use the menu below to look at any single sector.
