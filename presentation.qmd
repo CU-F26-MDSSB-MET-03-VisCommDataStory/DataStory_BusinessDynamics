@@ -70,10 +70,10 @@ Press Play to show 2021 to 2024. Red is Germany, blue is the EU. Germany is lowe
 
 ## In 2024, every German sector moved into the shrinking zone
 
-<iframe src="figures/insight4_sector_bubbles.html" width="100%" height="600" style="border:none;"></iframe>
+<iframe src="figures/insight4_sector_bubbles.html" width="900" height="680" style="border:none; transform:scale(0.86); transform-origin:top left;"></iframe>
 
 ::: {.notes}
-Each bubble is a sector. Bubbles in the red area had more closures than openings. Press Play: in 2021 and 2023, more than half of the sectors were growing. In 2024, all of them are in the red area. Click EU-27 to compare. Careful: the 2024 death rates are provisional and Germany's data has a break in series, so part of this jump may come from the data.
+Each bubble is a sector. Bubbles in the red area had more closures than openings. Press Play: in 2021 and 2023, more than half of the sectors were growing. In 2024, all of them are in the red area. The main sectors are in bold, and you can hover over any bubble for its numbers. Careful: the 2024 death rates are provisional and Germany's data has a break in series, so part of this jump may come from the data.
 :::
 
 ## Insight 5: Company size
