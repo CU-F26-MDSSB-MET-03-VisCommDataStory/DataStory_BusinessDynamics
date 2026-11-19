@@ -52,8 +52,8 @@ Source: Eurostat (bd_size, 2024; flagged as break in series) and KfW Research (2
 </p>
 
 * **Side Businesses Lead German Start-Ups:** In 2024, KfW recorded **585,000 founders** in Germany, of whom **65.3% (382,000)** started on a part-time side basis (*Nebenerwerb*), compared with **34.7% (203,000)** starting full-time.
-* **Enterprises vs. Founders Gap:** In the same year, Eurostat reported **252,090 registered enterprise births**—less than half of KfW's founder count—and does not distinguish between full-time and side-business activity.
-* **Different Counting Units:** Part of the gap reflects how each source counts new ventures: if three people co-found a single company, Eurostat records **one legal enterprise**, whereas KfW counts **three individual founders**.
+* **Why Official Figures Are Lower:** urostat excludes small solo ventures under Germany's **€22,000 annual revenue threshold**, leaving out most part-time micro-businesses—and does not separate full-time from side-business activity.
+* **Different Counting Units:** Eurostat tracks registered legal firms (if three people co-found a single company, it counts as **one enterprise**), whereas KfW surveys individual founders (counting the same team as **three founders**)
 * **Takeaway:** Looking solely at registered enterprise births understates grassroots entrepreneurship in Germany, where nearly two in three founders begin with a side business.
 
 
