@@ -23,17 +23,25 @@ Germany is the EU's biggest economy [@eurostat_gdp_2026], but in 2024 only 7.8% 
 
 We use Eurostat's business demography data [@eurostat_bd_size; @eurostat_bd_old] and the KfW-Gründungsmonitor [@kfw_2026].
 
-## Insight 1: The birth rate gap
+## Insight 1: The official numbers
 
 <!-- Owner: Daniel -->
 
-Despite being the EU's biggest economy, Germany lags behind most European peers in new business creation. In 2024, newly born enterprises accounted for 7.8% of all active enterprises in Germany, compared with 10.4% across the EU-27 overall—a gap of 2.6 percentage points.
+On paper, Europe's largest economy [@eurostat_gdp_2026] appears to have a start-up problem. According to official Eurostat business demography data, only 7.8% of active enterprises in Germany were newly born in 2024, compared with 10.4% across the EU-27—a gap of 2.6 percentage points [@eurostat_bd_size]. Use the buttons below to switch between enterprise birth rates, death rates, and net business creation across the EU.
 
-![Enterprise birth rate by country, 2024](figures/fig1_birth_rate_2024.png){#fig-birth-rate}
+::: {#fig-birth-rate-interactive}
+<iframe src="figures/insight1_interactive_ranking.html" width="100%" height="790" style="border:none;"></iframe>
 
-At the same time, Germany's low start-up rate is accompanied by high business closures. While the EU-27 overall recorded more business openings than closures in 2024, Germany experienced a net loss of active enterprises as closures outpaced new start-ups. Eurostat marks Germany's 2024 values as a break in series and notes that 2024 death rates are provisional, so the latest gap should be interpreted with care.
+Enterprise birth rate, death rate, and net balance by EU country, 2024 (interactive)
+:::
 
-![Enterprise birth and death rates by country, 2024](figures/insight1_births_vs_deaths.png){#fig-birth-death-country}
+When closures are factored in, the official picture looks even bleaker. While the EU-27 overall recorded more business openings than closures in 2024, Germany's enterprise death rate outpaced its birth rate, pointing to a net contraction of active businesses [@eurostat_bd_size]. Eurostat marks Germany's 2024 values as a break in series and notes that 2024 death rates are provisional. Yet before concluding that Germany is losing its start-up spirit, it is worth asking what these official statistics actually count—and what they leave out.
+
+::: {#fig-births-deaths-interactive}
+<iframe src="figures/insight1_interactive_dumbbell.html" width="100%" height="770" style="border:none;"></iframe>
+
+Enterprise birth rate vs. death rate by EU country, 2024 (interactive)
+:::
 
 ## Insight 2: The Counting Gap: KfW vs. Eurostat and the €22,000 Rule
 

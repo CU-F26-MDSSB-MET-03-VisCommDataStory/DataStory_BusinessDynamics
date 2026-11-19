@@ -9,6 +9,7 @@ Saves:  figures/fig1_birth_rate_2024.png
 
 from pathlib import Path
 import pandas as pd
+# pyrefly: ignore[missing-import]
 import matplotlib.pyplot as plt
 
 # 1. Paths (run from the main repository folder)
