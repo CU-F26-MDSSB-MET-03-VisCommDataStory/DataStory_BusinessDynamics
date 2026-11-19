@@ -38,22 +38,22 @@ format: revealjs
 This chart shows how many new businesses are still active one year after they started. In the EU it stays at around 80 to 81 percent. In Germany it went down from 80.8 percent for businesses founded in 2021 to 77.2 percent for businesses founded in 2023. For the businesses founded in 2021, Germany was close to the EU after three years.
 :::
 
-## Germany has fewer new businesses than the EU in every sector
+## Germany starts fewer businesses than the EU in almost every sector
 
 <!-- Insight 4: Sectors (Atul) -->
 
-![](figures/insight4_birth_rate_by_sector.png)
+<iframe src="figures/insight4_sector_race.html" width="100%" height="600" style="border:none;"></iframe>
 
 ::: {.notes}
-This chart compares the share of new businesses in each sector, Germany in blue and the EU in grey. Germany is lower in all 16 sectors. The biggest gaps are in manufacturing, 3.8 percent against 7.5 percent, and in health and social work, 4.2 against 9.0 percent. Only in arts and entertainment and in hotels and restaurants is Germany close to the EU.
+Press Play to show 2021 to 2024. Red is Germany, blue is the EU. Germany is lower in all 16 sectors in 2024. The biggest gaps are in manufacturing, 3.8 percent against 7.5 percent, and in health and social work, 4.2 against 9.0 percent. Hover over a bar to show the exact gap.
 :::
 
-## In Germany, more businesses closed than opened in every sector
+## In 2024, every German sector moved into the shrinking zone
 
-![](figures/insight4_germany_births_vs_deaths.png)
+<iframe src="figures/insight4_sector_bubbles.html" width="100%" height="600" style="border:none;"></iframe>
 
 ::: {.notes}
-Here blue is the share of businesses that opened and orange the share that closed in 2024. In every sector, orange is to the right of blue, so the number of businesses went down. The biggest losses are in energy supply, arts and entertainment, and trade. Germany's 2024 data is marked as a break in series and the death rates are provisional.
+Each bubble is a sector. Bubbles in the red area had more closures than openings. Press Play: in 2021 and 2023, more than half of the sectors were growing. In 2024, all of them are in the red area. Click EU-27 to compare. Careful: the 2024 death rates are provisional and Germany's data has a break in series, so part of this jump may come from the data.
 :::
 
 ## Insight 5: Company size

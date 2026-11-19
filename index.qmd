@@ -67,15 +67,29 @@ Eurostat marks Germany's 2024 values as a break in series, so the latest drop sh
 
 <!-- Owner: Atul -->
 
-Germany's low birth rate is not caused by just one or two weak sectors. In 2024, Germany had fewer new businesses than the EU-27 in all 16 broad sectors. The gap is largest in manufacturing, where only 3.8% of active businesses were new (EU-27: 7.5%), and in health and social work (4.2% vs. 9.0%). In arts and entertainment and in hotels and restaurants, Germany was almost level with the EU [@eurostat_bd_size].
+Germany's low birth rate is not caused by just one or two weak sectors. In 2024, Germany had fewer new businesses than the EU-27 in all 16 broad sectors. Across 2021-2024, Germany was ahead of the EU in only 3 of 62 sector-year comparisons. The gap is largest in manufacturing, where only 3.8% of active businesses were new in 2024 (EU-27: 7.5%), and in health and social work (4.2% vs. 9.0%) [@eurostat_bd_size].
 
-![Enterprise birth rate by sector, Germany and EU-27, 2024](figures/insight4_birth_rate_by_sector.png){#fig-sector-birth-rate}
+::: {#fig-sector-race}
+<iframe src="figures/insight4_sector_race.html" width="100%" height="880" style="border:none;"></iframe>
 
-At the same time, more businesses closed than opened in every sector in Germany. The biggest net losses were in energy supply (5.5 percentage points more closures than openings), arts and entertainment (4.3) and wholesale and retail trade (3.7). Even in education, the sector with the smallest gap, closures were slightly higher than openings [@eurostat_bd_size].
+Enterprise birth rate by sector, Germany and EU-27, 2021-2024 (animated and interactive)
+:::
 
-![Enterprise birth and death rates by sector, Germany, 2024](figures/insight4_germany_births_vs_deaths.png){#fig-sector-net}
+The balance between openings and closures changed sharply in 2024. In 2021 and in 2023, more businesses opened than closed in 9 of the 16 German sectors. In 2024, more businesses closed than opened in every sector. The biggest net losses were in energy supply (5.5 percentage points more closures than openings), arts and entertainment (4.3) and wholesale and retail trade (3.7) [@eurostat_bd_size].
 
-Eurostat marks Germany's 2024 values as a break in series, and the 2024 death rates are provisional, so these numbers may still change.
+::: {#fig-sector-bubbles}
+<iframe src="figures/insight4_sector_bubbles.html" width="100%" height="780" style="border:none;"></iframe>
+
+Birth rate vs. death rate by sector, Germany and EU-27, 2021-2024 (animated and interactive)
+:::
+
+Death rates also went up in the EU-27 in 2024. The 2024 death rates are provisional, and Eurostat marks Germany's 2023 and 2024 values as a break in series. So part of the 2024 jump may come from changes in the data, not only from real closures. Use the menu below to look at any single sector.
+
+::: {#fig-sector-explorer}
+<iframe src="figures/insight4_sector_explorer.html" width="100%" height="600" style="border:none;"></iframe>
+
+Businesses opened vs. closed for one sector at a time, Germany and EU-27, 2021-2024 (interactive)
+:::
 
 ## Insight 5: Company size
 
@@ -97,6 +111,7 @@ python scripts/insight2_chart.py
 python scripts/insight3_survival.py
 python scripts/insight3_interactive.py
 python scripts/insight4_sectors.py
+python scripts/insight4_interactive.py
 quarto render
 ```
 
