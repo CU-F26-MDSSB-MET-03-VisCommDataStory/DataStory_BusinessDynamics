@@ -17,7 +17,7 @@ format: revealjs
 Germany is the largest economy in the European Union, yet it has one of the lowest enterprise birth rates. In 2024, only 7.8 percent of active businesses in Germany were newly founded, compared with 10.4 percent across the EU-27. That 2.6 percentage point gap puts Germany near the bottom of the EU ranking and sets up the core question of our story: why are so few businesses starting in Germany, and are closures outpacing new openings?
 :::
 
-## Insight 2: Counting less, not starting less
+## Insight 2: Side businesses drive most German start-ups
 
 <!-- Pelin -->
 
@@ -32,16 +32,16 @@ exec(open("scripts/insight2_chart.py", encoding="utf-8").read())
 :::
 
 ::: {.column width="36%"}
-<div style="font-size: 0.75em; margin-top: 1.2em; line-height: 1.4;">
+<div style="font-size: 0.74em; margin-top: 1.0em; line-height: 1.4;">
 
-* **The Counting Gap (2024):** KfW recorded **585,000 founders**, while Eurostat reported only **252,000 new businesses**.
+* **Side Businesses Dominate (2024):** **65.3% (382,000)** of KfW's **585,000 founders** started as a part-time side business (*Nebenerwerb*), vs. **34.7% (203,000)** full-time.
 
-* **The €22,000 Rule:** Ventures under **€22k/year** with no staff are excluded from official EU stats—missing most **side businesses (65.3% / 382k)**.
+* **The Counting Gap:** Eurostat recorded **252,090 enterprise births**—more than **332,000 below** KfW's founder count—and does not split full-time vs. part-time activity.
 
-* **Takeaway:** Germany isn't losing its start-up spirit; micro and part-time entrepreneurship simply goes uncounted.
+* **Unit Difference:** Eurostat counts legal firms (3 co-founders = **1 enterprise**), while KfW counts individuals (3 co-founders = **3 founders**).
 
-<p style="font-size: 0.85em; color: #666666; margin-top: 1.5em;">
-<em>Note: KfW surveys individual founders; Eurostat counts registered legal enterprises.</em>
+<p style="font-size: 0.85em; color: #666666; margin-top: 1.1em;">
+<em>Source: Eurostat (2024, flag: break in series) & KfW-Gründungsmonitor 2026 (full-time derived as total minus side business).</em>
 </p>
 
 </div>
@@ -99,9 +99,23 @@ setInterval(function () {
 Each bubble is a sector. Bubbles in the red area had more closures than openings. Press Play: in 2021 and 2023, more than half of the sectors were growing. In 2024, all of them are in the red area. The main sectors are in bold, and you can hover over any bubble for its numbers. Then click the EU-27 tab: in the EU, 12 of 16 sectors were still growing in 2024. Careful: the 2024 death rates are provisional and Germany's data has a break in series, so part of this jump may come from the data.
 :::
 
-## Insight 5: Company size
+## Insight 5: France's start-up lead is made of one-person firms
 
 <!-- Efe -->
+
+<iframe src="figures/insight5_country_births.html" width="100%" height="600" style="border:none;"></iframe>
+
+::: {.notes}
+France starts more than three times as many businesses as Germany: 799,000 against 252,000 in 2024. But 730,000 of the French ones are one-person firms with no employees. Click "Only firms with employees": now Germany is first with 95,000, ahead of Spain (75,000), France (69,000) and Italy (58,000). This order is the same in every year from 2021 to 2024. Germany is also the biggest of the four countries, so click "Per 1,000 residents": Germany is second, behind Spain and ahead of France and Italy. Careful: Germany's 2024 values have a break in series.
+:::
+
+## Germany's business register has far fewer one-person firms
+
+<iframe src="figures/insight5_size_mix.html" width="100%" height="600" style="border:none;"></iframe>
+
+::: {.notes}
+Why? Only 35% of the businesses on Germany's register have no employees. In the EU it is 65%, in France 74%. This fits Insight 2: a German one-person business is only counted once it makes more than 22,000 euros a year. Hover over the one-person bar: once they are counted, Germany starts one-person firms about as often as the EU (14.0 vs 13.4 new per 100 in 2024). If Germany had the EU's mix of company sizes, its 2024 birth rate would be about 10.9% instead of 7.8%, slightly above the EU's 10.4%. Move the slider: the picture is the same in every year. Not all of it is counting: France's simple micro-entrepreneur status also makes one-person firms easier to start.
+:::
 
 ## What this means
 
