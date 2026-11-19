@@ -65,9 +65,9 @@ Source: Eurostat (bd_size, 2024; flagged as break in series) and KfW Research (2
 New businesses in Germany survive their first year less often than before. Of the businesses founded in 2021, 80.8% were still active one year later. For businesses founded in 2023, it was 77.2%. In the EU-27 the share stayed between 80.5% and 81.2% [@eurostat_bd_size].
 
 ::: {#fig-survival}
-<iframe src="figures/insight3_survival_trend.html" width="100%" height="600" style="border:none;"></iframe>
+<iframe src="figures/insight3_dots.html" width="100%" height="780" style="border:none;"></iframe>
 
-Share of new enterprises still active after 1 or 2 years, Germany and EU-27 (interactive)
+Out of 100 new enterprises, how many were still active after 1, 2 or 3 years, Germany and EU-27 (interactive)
 :::
 
 In 2024, Germany had the 7th-lowest first-year survival rate of the 27 EU countries. For businesses founded in 2021, Germany was close to the EU after three years (57.8% vs. 57.2%).
@@ -165,8 +165,7 @@ pip install pandas matplotlib requests plotly
 python scripts/get_data.py
 python scripts/pitch_charts.py
 python scripts/insight2_chart.py
-python scripts/insight3_survival.py
-python scripts/insight3_interactive.py
+python scripts/insight3.py
 python scripts/insight4_sectors.py
 python scripts/insight4_interactive.py
 quarto render

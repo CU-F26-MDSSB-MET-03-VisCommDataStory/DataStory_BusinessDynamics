@@ -37,8 +37,7 @@ pip install pandas matplotlib requests plotly
 python scripts/get_data.py             # downloads all data into data/
 python scripts/pitch_charts.py         # insight 1 chart
 python scripts/insight2_chart.py       # insight 2 chart
-python scripts/insight3_survival.py    # insight 3 static charts
-python scripts/insight3_interactive.py # insight 3 interactive charts
+python scripts/insight3.py             # insight 3 charts
 python scripts/insight4_sectors.py     # insight 4 static charts
 python scripts/insight4_interactive.py # insight 4 animated charts
 quarto preview
