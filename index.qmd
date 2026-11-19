@@ -116,6 +116,24 @@ Businesses opened vs. closed for one sector at a time, Germany and EU-27, 2021-2
 
 <!-- Owner: Efe -->
 
+Germany seems to start far fewer businesses than its neighbours. In 2024, France counted 799,108 new businesses, Italy 368,276 and Spain 334,789, against 252,090 in Germany [@eurostat_bd_size]. But most of the difference is one-person firms. In France, 729,836 of the new businesses had no employees. If we count only new businesses with at least one employee, Germany is first: 95,174 in 2024, ahead of Spain (75,479), France (69,272) and Italy (57,680). Germany is first in every year from 2021 to 2024. Germany also has the most residents of the four countries. Per 1,000 residents, Germany started 1.14 businesses with employees in 2024, behind Spain (1.55) and ahead of France (1.01) and Italy (0.98) (population: Eurostat, demo_gind).
+
+::: {#fig-country-births}
+<iframe src="figures/insight5_country_births.html" width="100%" height="600" style="border:none;"></iframe>
+
+New businesses in 2024: one-person firms and firms with employees, Germany, France, Spain and Italy (interactive)
+:::
+
+The reason is which businesses are on the register. In 2024, only 35% of the active businesses in Germany had no employees. In the EU-27 it was 65%, in France 74%, in Italy 66% and in Spain 55% [@eurostat_bd_size]. This fits Insight 2: a German business without employees is only counted once it makes more than €22,000 a year, so many small one-person businesses never appear in the data. In the two smallest size classes, Germany starts businesses at least as often as the EU: 14.0 new one-person firms per 100 in 2024 (EU-27: 13.4) and 6.9 new firms with 1-4 employees per 100 (EU-27: 6.3). If Germany had the EU's mix of company sizes, its 2024 birth rate would be about 10.9% instead of 7.8%, slightly above the EU-27's 10.4%.
+
+::: {#fig-size-mix}
+<iframe src="figures/insight5_size_mix.html" width="100%" height="600" style="border:none;"></iframe>
+
+Share of active businesses by number of employees, Germany, France, Spain, Italy and EU-27, 2021-2024 (interactive)
+:::
+
+Two cautions. Eurostat marks Germany's 2024 values as a break in series, and also several 2021-2022 values for France, Spain and Italy. And not all of the difference is counting: France's micro-entrepreneur status makes it very easy to register a one-person business, so France also has more of them in reality.
+
 ## Discussion and limitations
 
 <!-- Why it matters [@bundesbank_2024; @oecd_2025]. Limits of the data. -->
