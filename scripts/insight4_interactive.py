@@ -1,7 +1,8 @@
 """Insight 4: interactive and animated sector charts (plotly). Saved as HTML in figures/.
 
 1. insight4_sector_race.html      animated bars: birth rate by sector, Germany vs EU-27, 2021-2024
-2. insight4_sector_bubbles.html   animated bubbles: birth rate vs death rate per sector
+2. insight4_sector_bubbles.html   animated bubbles: birth rate vs death rate per sector, Germany
+   insight4_sector_bubbles_eu.html  the same for the EU-27
 3. insight4_sector_explorer.html  pick a sector from a menu and see its trend 2021-2024
 """
 
@@ -161,7 +162,7 @@ def sector_race(df):
 # 2. Animated bubble chart -----------------------------------------------------------------
 # Label placement for the bubble chart. The chart has a fixed size (REF), so the
 # labels can be placed in pixels and never overlap, in the report or on a slide.
-REF = dict(width=880, height=660, l=70, r=230, t=105, b=200)
+REF = dict(width=820, height=660, l=70, r=215, t=105, b=200)
 MAIN = {"C", "Q", "D", "R"}          # sectors the text talks about: shown in bold
 LIM = 18.5
 MAX_BUBBLE = 38                      # diameter in px of the biggest bubble
@@ -255,33 +256,48 @@ def place_labels(points):
 
 
 def bubble_annotations(s, max_n):
-    """Static notes plus one label (with a thin leader line) per sector."""
+    """Static notes plus one label (with a thin leader line) per sector.
+
+    Plotly updates annotations by position when it animates, so every frame must have
+    the same annotations in the same order with all settings given. Sectors without
+    data get an invisible placeholder."""
     notes = [
-        dict(x=2.2, y=17.6, text="<b>Shrinking</b><br>more closed than opened", showarrow=False,
-             font=dict(color=DE_COLOR, size=13), align="left", xanchor="left", yanchor="top"),
-        dict(x=17.9, y=0.4, text="<b>Growing</b><br>more opened than closed", showarrow=False,
-             font=dict(color="#3C8D7A", size=13), align="right", xanchor="right", yanchor="bottom"),
+        dict(x=2.2, y=17.6, xref="x", yref="y", text="<b>Shrinking</b><br>more closed than opened",
+             showarrow=False, font=dict(color=DE_COLOR, size=13), align="left", xanchor="left",
+             yanchor="top", visible=True),
+        dict(x=17.9, y=0.4, xref="x", yref="y", text="<b>Growing</b><br>more opened than closed",
+             showarrow=False, font=dict(color="#3C8D7A", size=13), align="right", xanchor="right",
+             yanchor="bottom", visible=True),
     ]
+    known = s.dropna(subset=["ENT_BRTHR_PC", "ENT_DTHR_PC"])
     pts = [dict(code=c, x=row["ENT_BRTHR_PC"], y=row["ENT_DTHR_PC"],
                 r=max(4, MAX_BUBBLE / 2 * math.sqrt(row["ENT_NR"] / max_n)))
-           for c, row in s.iterrows()]
+           for c, row in known.iterrows()]
     offsets = place_labels(pts)
-    for p in pts:
-        ax, ay = offsets[p["code"]]
-        main = p["code"] in MAIN
+    by_code = {p["code"]: p for p in pts}
+    labels = []
+    for code in SHORT:  # fixed order
+        if code not in by_code:
+            labels.append(dict(x=0, y=0, xref="x", yref="y", ax=0, ay=0, axref="pixel",
+                               ayref="pixel", text=" ", showarrow=False, visible=False))
+            continue
+        p = by_code[code]
+        ax, ay = offsets[code]
+        main = code in MAIN
         far = math.hypot(ax, ay) > p["r"] + 30
-        notes.append(dict(
-            x=p["x"], y=p["y"], ax=ax, ay=ay, axref="pixel", ayref="pixel",
-            text=f"<b>{SHORT[p['code']]}</b>" if main else SHORT[p["code"]],
+        labels.append(dict(
+            x=p["x"], y=p["y"], xref="x", yref="y", ax=ax, ay=ay, axref="pixel", ayref="pixel",
+            text=f"<b>{SHORT[code]}</b>" if main else SHORT[code],
             font=dict(size=12 if main else 10.5, color=INK if main else INK_2),
             showarrow=True, arrowhead=0, arrowwidth=0.8,
             arrowcolor="rgba(91,100,112,0.55)" if far else "rgba(0,0,0,0)",
-            standoff=p["r"], xanchor="center", yanchor="middle"))
-    return notes
+            standoff=p["r"], xanchor="center", yanchor="middle", visible=True))
+    return notes, labels
 
 
-def sector_bubbles(df):
-    de = df[df["geo"] == "DE"]
+def sector_bubbles(df, geo, filename, title):
+    name = GEO[geo]
+    de = df[df["geo"] == geo]
     piv = de.pivot_table(index=["time", "nace_r2"], columns="indic_sbs", values="value")
     flags = de.pivot_table(index=["time", "nace_r2"], columns="indic_sbs", values="flag",
                            aggfunc="first")
@@ -294,27 +310,35 @@ def sector_bubbles(df):
             s = s_all.reindex(codes)
             net = s["ENT_BRTHR_PC"] - s["ENT_DTHR_PC"]
             fl = flags.loc[year].reindex(codes)["ENT_DTHR_PC"].fillna("")
+            # sectors without data are put outside the visible area (not left empty),
+            # because empty points can leave a ghost bubble behind when plotly animates
+            missing = s["ENT_BRTHR_PC"].isna() | s["ENT_DTHR_PC"].isna()
+            xs = s["ENT_BRTHR_PC"].where(~missing, -50)
+            ys = s["ENT_DTHR_PC"].where(~missing, -50)
             traces.append(go.Scatter(
-                x=s["ENT_BRTHR_PC"], y=s["ENT_DTHR_PC"], mode="markers", name=group,
+                x=xs, y=ys, mode="markers", name=group, cliponaxis=True,
                 hovertext=[SHORT[c] for c in codes],
-                marker=dict(size=[max(8, MAX_BUBBLE * math.sqrt(n / max_n)) for n in s["ENT_NR"]],
+                marker=dict(size=[max(8, MAX_BUBBLE * math.sqrt(n / max_n)) if n == n else 8
+                                  for n in s["ENT_NR"]],
                             color=color, opacity=0.8, line=dict(color="white", width=1.5)),
                 customdata=np.stack([s["ENT_NR"], net, [flag_text(f) for f in fl]], axis=-1),
-                hovertemplate=f"<b>%{{hovertext}}</b> (Germany, {year})"
+                hovertemplate=f"<b>%{{hovertext}}</b> ({name}, {year})"
                               "<br>Opened: <b>%{x:.1f}%</b>   Closed: <b>%{y:.1f}%</b>"
                               "<br>Net change: <b>%{customdata[1]:+.1f} points</b>"
                               "<br>Active businesses: %{customdata[0]:,.0f}"
                               "<br>%{customdata[2]}<extra></extra>"))
-        growing = int((s_all["ENT_BRTHR_PC"] > s_all["ENT_DTHR_PC"]).sum())
-        return traces, bubble_annotations(s_all, max_n), growing
+        known = s_all.dropna(subset=["ENT_BRTHR_PC", "ENT_DTHR_PC"])
+        growing = int((known["ENT_BRTHR_PC"] > known["ENT_DTHR_PC"]).sum())
+        return traces, bubble_annotations(s_all, max_n), (growing, len(known))
 
-    frames = []
+    parts = {}
     for y in YEARS:
-        tr, ann, growing = frame(y)
-        frames.append(go.Frame(data=tr, name=str(y), layout=dict(annotations=ann + [dict(
-            text=f"<b>{y}</b>: {growing} of 16 sectors growing", xref="paper", yref="paper",
-            x=1.02, y=0.05, xanchor="left", showarrow=False, font=dict(size=14, color=INK))])))
-    fig = go.Figure(data=frames[0].data, frames=frames, layout=frames[0].layout)
+        tr, (notes, labels), growing = frame(y)
+        count = dict(text=f"<b>{y}</b>: {growing[0]} of {growing[1]} sectors growing",
+                     xref="paper", yref="paper", x=1.02, y=0.05, xanchor="left", yanchor="middle",
+                     showarrow=False, font=dict(size=14, color=INK), visible=True)
+        parts[y] = (tr, notes + [count], labels)
+    fig = go.Figure(data=parts[YEARS[0]][0])
 
     fig.add_shape(type="path", path=f"M 0 0 L {LIM} {LIM} L 0 {LIM} Z",
                   fillcolor="rgba(209,73,91,0.07)", line_width=0, layer="below")
@@ -333,19 +357,28 @@ def sector_bubbles(df):
     fig.update_yaxes(range=[0, LIM], ticksuffix="%", gridcolor=GRID, zeroline=False,
                      tickvals=list(range(2, 19, 2)), ticktext=[f"{v}%" for v in range(2, 19, 2)],
                      title="Closed: death rate (% of active businesses)")
-    layout(fig, "In 2024, every German sector moved into the shrinking zone",
-           "Each bubble is a sector. Bubble size = number of active businesses. Germany, 2021-2024.",
+    note = ("and Germany's 2023-2024 values<br>are flagged as a break in series, "
+            "so part of the 2024 jump may come from changes in how the data was collected."
+            if geo == "DE" else
+            "and 2021 death rates are partly estimated.<br>"
+            "EU-27 birth rates for Mining and Water & waste are missing for 2021.")
+    layout(fig, title,
+           f"Each bubble is a sector. Bubble size = number of active businesses. {name}, 2021-2024.",
            "Source: Eurostat, Business demography (bd_size). Death rates for 2024 are provisional, "
-           "and Germany's 2023-2024 values<br>are flagged as a break in series, "
-           "so part of the 2024 jump may come from changes in how the data was collected.", 0)
-    # the layout() helper adds the source note last; keep it with the frame annotations
-    source = fig.layout.annotations[-1]
-    source.yshift = -165
-    for fr in fig.frames:
-        fr.layout.annotations = list(fr.layout.annotations) + [source]
+           + note, 0)
+    # the layout() helper adds the source note; put it in every frame at the same place
+    source = fig.layout.annotations[-1].to_plotly_json()
+    source.update(yshift=-165, xref="paper", yref="paper", visible=True)
+    frames = []
+    for y in YEARS:
+        tr, fixed, labels = parts[y]
+        frames.append(go.Frame(data=tr, name=str(y),
+                               layout=dict(annotations=fixed + [source] + labels)))
+    fig.frames = frames
+    fig.layout.annotations = frames[0].layout.annotations
     fig.update_layout(margin=dict(l=REF["l"], r=REF["r"], t=REF["t"], b=REF["b"]))
     fig.update_layout(title=dict(y=0.98), autosize=False, width=REF["width"], height=REF["height"])
-    save(fig, "insight4_sector_bubbles.html", autoplay=True,
+    save(fig, filename, autoplay=True,
          size=(f"{REF['width']}px", f"{REF['height']}px"))
 
 
@@ -404,7 +437,10 @@ if __name__ == "__main__":
     FIG_DIR.mkdir(exist_ok=True)
     df = load()
     sector_race(df)
-    sector_bubbles(df)
+    sector_bubbles(df, "DE", "insight4_sector_bubbles.html",
+                   "In 2024, every German sector moved into the shrinking zone")
+    sector_bubbles(df, "EU27_2020", "insight4_sector_bubbles_eu.html",
+                   "In the EU-27, most sectors were still growing in 2024")
     sector_explorer(df)
     print("Saved: figures/insight4_sector_race.html, figures/insight4_sector_bubbles.html, "
-          "figures/insight4_sector_explorer.html")
+          "figures/insight4_sector_bubbles_eu.html, figures/insight4_sector_explorer.html")

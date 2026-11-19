@@ -98,13 +98,34 @@ Enterprise birth rate by sector, Germany and EU-27, 2021-2024 (animated and inte
 
 The balance between openings and closures changed sharply in 2024. In 2021 and in 2023, more businesses opened than closed in 9 of the 16 German sectors. In 2024, more businesses closed than opened in every sector. The biggest net losses were in energy supply (5.5 percentage points more closures than openings), arts and entertainment (4.3) and wholesale and retail trade (3.7) [@eurostat_bd_size].
 
-::: {#fig-sector-bubbles}
+::: {.panel-tabset}
+
+### Germany
+
 <iframe src="figures/insight4_sector_bubbles.html" width="100%" height="680" style="border:none;"></iframe>
 
-Birth rate vs. death rate by sector, Germany, 2021-2024 (animated and interactive)
+### EU-27
+
+<iframe src="figures/insight4_sector_bubbles_eu.html" width="100%" height="680" style="border:none;"></iframe>
+
 :::
 
-Death rates also went up in the EU-27 in 2024. The 2024 death rates are provisional, and Eurostat marks Germany's 2023 and 2024 values as a break in series. So part of the 2024 jump may come from changes in the data, not only from real closures. Use the menu below to look at any single sector.
+*Birth rate vs. death rate by sector, Germany and EU-27, 2021-2024 (animated and interactive). Click the tabs to switch.*
+
+```{=html}
+<script>
+// A chart inside a closed tab cannot be drawn properly, so reload it when its tab is opened.
+setInterval(function () {
+  document.querySelectorAll('.panel-tabset iframe').forEach(function (f) {
+    var visible = f.offsetParent !== null;
+    if (visible && f.dataset.wasHidden === '1') { f.src = f.src; }
+    f.dataset.wasHidden = visible ? '0' : '1';
+  });
+}, 300);
+</script>
+```
+
+The EU-27 looks different: there, 12 of the 16 sectors still had more openings than closures in 2024 (see the EU-27 tab). Death rates also went up in the EU-27 in 2024. The 2024 death rates are provisional, and Eurostat marks Germany's 2023 and 2024 values as a break in series. So part of the 2024 jump may come from changes in the data, not only from real closures. Use the menu below to look at any single sector.
 
 ::: {#fig-sector-explorer}
 <iframe src="figures/insight4_sector_explorer.html" width="100%" height="600" style="border:none;"></iframe>
