@@ -49,13 +49,13 @@ def flag_text(flag):
     return f"<br><i>Eurostat note: {text}</i>" if text else ""
 
 
-def layout(fig, title, subtitle, source, bottom=150):
+def layout(fig, title, subtitle, source, bottom=150, top=150):
     fig.update_layout(
         title=dict(text=f"<b>{title}</b><br><span style='font-size:14px;color:{INK_2}'>{subtitle}</span>",
                    x=0.02, xanchor="left", y=0.97, yanchor="top", font=dict(size=21, color=INK)),
         font=dict(family="Inter, Segoe UI, Arial, sans-serif", color=INK, size=13),
         paper_bgcolor=BG, plot_bgcolor=BG, autosize=True,
-        margin=dict(l=110, r=40, t=150, b=bottom),
+        margin=dict(l=110, r=40, t=top, b=bottom),
         hoverlabel=dict(bgcolor="white", font=dict(size=13, color=INK), bordercolor="#CCCCCC"),
     )
     return dict(text=source, xref="paper", yref="paper", x=0, y=0, yanchor="top",
@@ -68,7 +68,7 @@ def save(fig, name):
     # The page loads figures/plotly.min.js, which is already in the repo (plotly.js 3.5.0).
     fig.write_html(FIG_DIR / name, include_plotlyjs="plotly.min.js", full_html=True,
                    auto_play=False, default_height="100%", default_width="100%",
-                   config={"displaylogo": False, "responsive": True})
+                   config={"displaylogo": False, "responsive": True, "displayModeBar": False})
     print(f"  -> saved figures/{name}")
 
 
@@ -122,45 +122,49 @@ def country_births(df, pop):
                       "<extra></extra>"))
     fig.add_trace(go.Bar(  # 2: firms with employees per 1,000 residents
         y=t["name"], x=t["per1000"], orientation="h", name="With employees, per 1,000 residents",
-        marker_color=EMPLOYER_COLOR, visible=False, text=[f"{v:.2f}" for v in t["per1000"]],
+        marker_color=EMPLOYER_COLOR, visible=False, showlegend=False,
+        text=[f"{v:.2f}" for v in t["per1000"]],
         textposition="outside", textfont=dict(color=INK, size=13), cliponaxis=False,
         hovertemplate="<b>%{y}</b>, " + str(YEAR) + "<br>New firms with employees"
                       " per 1,000 residents: <b>%{x:.2f}</b><extra></extra>"))
 
     ratio = t.loc["FR", "total"] / t.loc["DE", "total"]
-    source = layout(fig, "France's start-up lead is made of one-person firms",
-                    f"New businesses in {YEAR}. Use the buttons to change what is counted.",
-                    SOURCE + " Germany's 2024 values: break in series.")
+    title = "France's start-up lead is made of one-person firms"
+    hint = f"New businesses in {YEAR}. Use the buttons to change what is counted."
 
-    def note(text):
-        return dict(text=text, xref="paper", yref="paper", x=0.98, y=0.04, xanchor="right",
-                    yanchor="bottom", showarrow=False, align="right", bgcolor="white",
-                    bordercolor=GRID, borderpad=8, font=dict(size=14, color=INK))
+    def heading(msg):
+        # the key message sits under the title, so it never covers the bars
+        return (f"<b>{title}</b><br><span style='font-size:15px;color:{INK}'>{msg}</span>"
+                f"<br><span style='font-size:13px;color:{INK_2}'>{hint}</span>")
 
     views = [
         ("All new businesses", [True, True, False], "total", "New businesses",
-         f"France starts <b>{ratio:.1f}×</b> as many<br>businesses as Germany"),
+         f"France starts <b>{ratio:.1f}×</b> as many businesses as Germany"),
         ("Only firms with employees", [True, False, False], "emp", "New businesses with employees",
-         f"Germany <b>{k(t.loc['DE', 'emp'])}</b> · Spain {k(t.loc['ES', 'emp'])}<br>"
+         f"Germany <b>{k(t.loc['DE', 'emp'])}</b> · Spain {k(t.loc['ES', 'emp'])} · "
          f"France {k(t.loc['FR', 'emp'])} · Italy {k(t.loc['IT', 'emp'])}"),
         ("Per 1,000 residents", [False, False, True], "per1000",
          "New businesses with employees per 1,000 residents",
-         "Germany is just behind Spain<br>and ahead of France and Italy"),
+         "Germany is behind Spain and ahead of France and Italy"),
     ]
+    source = layout(fig, title, "", SOURCE + " Germany's 2024 values: break in series.",
+                    bottom=170, top=175)
     buttons = [dict(label=name, method="update",
                     args=[{"visible": vis},
                           {"yaxis.categoryarray": order(col), "xaxis.title.text": xtitle,
-                           "xaxis.ticksuffix": "", "annotations": [source, note(msg)]}])
+                           "title.text": heading(msg)}])
                for name, vis, col, xtitle, msg in views]
 
     fig.update_layout(
-        barmode="stack", showlegend=True, annotations=[source, note(views[0][4])],
-        legend=dict(orientation="h", x=1, xanchor="right", y=1.02, yanchor="bottom"),
+        barmode="stack", showlegend=True, annotations=[source],
+        title_text=heading(views[0][4]),
+        # legend under the chart, in its own row (only the stacked view has entries)
+        legend=dict(orientation="h", x=0, xanchor="left", y=-0.24, yanchor="top"),
         updatemenus=[dict(type="buttons", direction="left", x=0, xanchor="left", y=1.02,
                           yanchor="bottom", buttons=buttons, active=0, bgcolor="white",
                           pad=dict(r=8, t=0))])
-    fig.update_xaxes(title_text=views[0][3], gridcolor=GRID, zeroline=False, tickformat=",",
-                     rangemode="tozero")
+    fig.update_xaxes(title_text=views[0][3], title_standoff=8, gridcolor=GRID, zeroline=False,
+                     tickformat=",", rangemode="tozero")
     fig.update_yaxes(categoryorder="array", categoryarray=order("total"), autorange="reversed",
                      showgrid=False, tickfont=dict(size=15))
     save(fig, "insight5_country_births.html")

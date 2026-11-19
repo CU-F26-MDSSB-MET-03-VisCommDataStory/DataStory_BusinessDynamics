@@ -129,7 +129,7 @@ The reason is which businesses are on the register. In 2024, only 35% of the act
 Share of active businesses by number of employees, Germany, France, Spain, Italy and EU-27, 2021-2024 (interactive)
 :::
 
-Two cautions. Eurostat marks Germany's 2024 values as a break in series, and also several 2021-2022 values for France, Spain and Italy. And not all of the difference is counting: France's micro-entrepreneur status makes it very easy to register a one-person business, so France also has more of them in reality.
+Two cautions. According to Eurostat, Germany's 2024 values are affected by a break in series, as are several 2021-2022 values for France, Spain and Italy [@eurostat_bd_size]. In addition, not all of the difference comes from counting. According to INSEE, 716,200 of the 1,111,200 businesses created in France in 2024 (about 64%) were registered under the simplified micro-entrepreneur status (INSEE, *Insee Première* No. 2037, February 2025). France therefore also starts more one-person businesses in practice, not only on paper.
 
 ## Discussion and limitations
 
