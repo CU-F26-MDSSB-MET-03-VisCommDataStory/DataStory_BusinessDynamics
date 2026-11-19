@@ -23,17 +23,25 @@ Germany is the EU's biggest economy [@eurostat_gdp_2026], but in 2024 only 7.8% 
 
 We use Eurostat's business demography data [@eurostat_bd_size; @eurostat_bd_old] and the KfW-Gründungsmonitor [@kfw_2026].
 
-## Insight 1: The birth rate gap
+## Insight 1: The official numbers
 
 <!-- Owner: Daniel -->
 
-Despite being the EU's biggest economy, Germany lags behind most European peers in new business creation. In 2024, newly born enterprises accounted for 7.8% of all active enterprises in Germany, compared with 10.4% across the EU-27 overall—a gap of 2.6 percentage points.
+On paper, Europe's largest economy [@eurostat_gdp_2026] appears to have a start-up problem. According to official Eurostat business demography data, only 7.8% of active enterprises in Germany were newly born in 2024, compared with 10.4% across the EU-27—a gap of 2.6 percentage points [@eurostat_bd_size]. Use the buttons below to switch between enterprise birth rates, death rates, and net business creation across the EU.
 
-![Enterprise birth rate by country, 2024](figures/fig1_birth_rate_2024.png){#fig-birth-rate}
+::: {#fig-birth-rate-interactive}
+<iframe src="figures/insight1_interactive_ranking.html" width="100%" height="790" style="border:none;"></iframe>
 
-At the same time, Germany's low start-up rate is accompanied by high business closures. While the EU-27 overall recorded more business openings than closures in 2024, Germany experienced a net loss of active enterprises as closures outpaced new start-ups. Eurostat marks Germany's 2024 values as a break in series and notes that 2024 death rates are provisional, so the latest gap should be interpreted with care.
+Enterprise birth rate, death rate, and net balance by EU country, 2024 (interactive)
+:::
 
-![Enterprise birth and death rates by country, 2024](figures/insight1_births_vs_deaths.png){#fig-birth-death-country}
+When closures are factored in, the official picture looks even bleaker. While the EU-27 overall recorded more business openings than closures in 2024, Germany's enterprise death rate outpaced its birth rate, pointing to a net contraction of active businesses [@eurostat_bd_size]. Eurostat marks Germany's 2024 values as a break in series and notes that 2024 death rates are provisional. Yet before concluding that Germany is losing its start-up spirit, it is worth asking what these official statistics actually count—and what they leave out.
+
+::: {#fig-births-deaths-interactive}
+<iframe src="figures/insight1_interactive_dumbbell.html" width="100%" height="770" style="border:none;"></iframe>
+
+Enterprise birth rate vs. death rate by EU country, 2024 (interactive)
+:::
 
 ## Insight 2: Side Businesses Drive Nearly Two-Thirds of German Start-Ups
 
@@ -52,8 +60,8 @@ Source: Eurostat (bd_size, 2024; flagged as break in series) and KfW Research (2
 </p>
 
 * **Side Businesses Lead German Start-Ups:** In 2024, KfW recorded **585,000 founders** in Germany, of whom **65.3% (382,000)** started on a part-time side basis (*Nebenerwerb*), compared with **34.7% (203,000)** starting full-time.
-* **Enterprises vs. Founders Gap:** In the same year, Eurostat reported **252,090 registered enterprise births**—less than half of KfW's founder count—and does not distinguish between full-time and side-business activity.
-* **Different Counting Units:** Part of the gap reflects how each source counts new ventures: if three people co-found a single company, Eurostat records **one legal enterprise**, whereas KfW counts **three individual founders**.
+* **Why Official Figures Are Lower:** urostat excludes small solo ventures under Germany's **€22,000 annual revenue threshold**, leaving out most part-time micro-businesses—and does not separate full-time from side-business activity.
+* **Different Counting Units:** Eurostat tracks registered legal firms (if three people co-found a single company, it counts as **one enterprise**), whereas KfW surveys individual founders (counting the same team as **three founders**)
 * **Takeaway:** Looking solely at registered enterprise births understates grassroots entrepreneurship in Germany, where nearly two in three founders begin with a side business.
 
 
@@ -150,7 +158,7 @@ The reason is which businesses are on the register. In 2024, only 35% of the act
 Share of active businesses by number of employees, Germany, France, Spain, Italy and EU-27, 2021-2024 (interactive)
 :::
 
-Two cautions. Eurostat marks Germany's 2024 values as a break in series, and also several 2021-2022 values for France, Spain and Italy. And not all of the difference is counting: France's micro-entrepreneur status makes it very easy to register a one-person business, so France also has more of them in reality.
+Two cautions. According to Eurostat, Germany's 2024 values are affected by a break in series, as are several 2021-2022 values for France, Spain and Italy [@eurostat_bd_size]. In addition, not all of the difference comes from counting. According to INSEE, 716,200 of the 1,111,200 businesses created in France in 2024 (about 64%) were registered under the simplified micro-entrepreneur status (INSEE, *Insee Première* No. 2037, February 2025). France therefore also starts more one-person businesses in practice, not only on paper.
 
 ## Discussion and limitations
 

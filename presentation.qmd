@@ -7,14 +7,14 @@ format: revealjs
 
 ## The EU's biggest economy, one of its lowest business birth rates
 
-## Germany's business birth rate is 2.6 percentage points below the EU average
+## On paper, Germany has one of the lowest business birth rates in the EU
 
-<!-- Insight 1: The birth rate gap (Daniel) -->
+<!-- Insight 1: The official numbers (Daniel) -->
 
-![](figures/fig1_birth_rate_2024.png)
+<iframe src="figures/insight1_interactive_ranking.html" width="100%" height="580" style="border:none;"></iframe>
 
 ::: {.notes}
-Germany is the largest economy in the European Union, yet it has one of the lowest enterprise birth rates. In 2024, only 7.8 percent of active businesses in Germany were newly founded, compared with 10.4 percent across the EU-27. That 2.6 percentage point gap puts Germany near the bottom of the EU ranking and sets up the core question of our story: why are so few businesses starting in Germany, and are closures outpacing new openings?
+Let's start with what the official Eurostat numbers say. Germany is the EU's largest economy, yet in 2024 only 7.8 percent of its active businesses were newly born, compared with 10.4 percent for the EU-27. If we switch to net balance, closures even outpaced openings in Germany. On paper, it looks like Germany is losing its start-up spirit—which brings us to the question Efe and Pelin will look at next: is Germany really starting fewer businesses, or is it just counting fewer?
 :::
 
 ## Insight 2: Side businesses drive most German start-ups
@@ -36,9 +36,9 @@ exec(open("scripts/insight2_chart.py", encoding="utf-8").read())
 
 * **Side Businesses Dominate (2024):** **65.3% (382,000)** of KfW's **585,000 founders** started as a part-time side business (*Nebenerwerb*), vs. **34.7% (203,000)** full-time.
 
-* **The Counting Gap:** Eurostat recorded **252,090 enterprise births**—more than **332,000 below** KfW's founder count—and does not split full-time vs. part-time activity.
+* **Why Official Figures Are Lower:** Eurostat excludes small solo ventures under Germany's **€22,000 annual revenue threshold**, leaving out most part-time micro-businesses.
 
-* **Unit Difference:** Eurostat counts legal firms (3 co-founders = **1 enterprise**), while KfW counts individuals (3 co-founders = **3 founders**).
+* **Different Counting Units:** Eurostat tracks registered legal firms (3 co-founders = **1 enterprise**), whereas KfW surveys individual founders (3 co-founders = **3 founders**).
 
 <p style="font-size: 0.85em; color: #666666; margin-top: 1.1em;">
 <em>Source: Eurostat (2024, flag: break in series) & KfW-Gründungsmonitor 2026 (full-time derived as total minus side business).</em>
