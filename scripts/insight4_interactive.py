@@ -40,6 +40,9 @@ GROUPS = {
     "Education, health & culture": (["P", "Q", "R"], "#7A5BA6"),
 }
 GEO = {"DE": "Germany", "EU27_2020": "EU-27"}
+# Only these sectors get a label in the bubble chart (the rest show their name on hover),
+# so the labels do not overlap. Position chosen so close bubbles do not clash.
+BUBBLE_LABELS = {"C": "top center", "Q": "bottom center", "D": "bottom center", "R": "top center"}
 
 # Plays the animation once when the chart loads (readers can replay with the Play button)
 AUTOPLAY = """
@@ -178,15 +181,17 @@ def sector_bubbles(df):
                     x=s["ENT_BRTHR_PC"], y=s["ENT_DTHR_PC"], mode="markers+text",
                     name=group, legendgroup=group, showlegend=(geo == "DE"),
                     visible=(geo == "DE") if first else None,
-                    text=[SHORT[c] for c in codes], textposition="top center",
-                    textfont=dict(size=10, color=INK_2),
+                    text=[SHORT[c] if c in BUBBLE_LABELS else "" for c in codes],
+                    textposition=[BUBBLE_LABELS.get(c, "top center") for c in codes],
+                    textfont=dict(size=12, color=INK),
                     marker=dict(size=s["ENT_NR"], sizemode="area", sizemin=6,
                                 sizeref=2 * max_n[geo] / (48 ** 2), color=color,
                                 opacity=0.78, line=dict(color="white", width=1.5)),
                     customdata=np.stack([s["ENT_NR"].fillna(0), net,
                                          [flag_text(f) if isinstance(f, str) else ""
                                           for f in s["death_flag"]]], axis=-1),
-                    hovertemplate=f"<b>%{{text}}</b> ({GEO[geo]}, {year})"
+                    hovertext=[SHORT[c] for c in codes],
+                    hovertemplate=f"<b>%{{hovertext}}</b> ({GEO[geo]}, {year})"
                                   "<br>Opened: <b>%{x:.1f}%</b>   Closed: <b>%{y:.1f}%</b>"
                                   "<br>Net change: <b>%{customdata[1]:+.1f} points</b>"
                                   "<br>Active businesses: %{customdata[0]:,.0f}"
@@ -230,7 +235,7 @@ def sector_bubbles(df):
     fig.update_yaxes(range=[0, lim], ticksuffix="%", gridcolor=GRID, zeroline=False,
                      title="Closed: death rate (% of active businesses)")
     layout(fig, "In 2024, every German sector moved into the shrinking zone",
-           "Each bubble is a sector. Bubble size = number of active businesses. "
+           "Each bubble is a sector (hover to see its name). Bubble size = number of active businesses. "
            "Switch between Germany and the EU-27.",
            "Source: Eurostat, Business demography (bd_size). Death rates for 2024 are provisional, "
            "and Germany's 2023-2024 values<br>are flagged as a break in series, "
