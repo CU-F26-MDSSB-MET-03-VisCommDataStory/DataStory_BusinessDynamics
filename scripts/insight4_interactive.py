@@ -1,10 +1,12 @@
 """Insight 4: interactive and animated sector charts (plotly). Saved as HTML in figures/.
 
 1. insight4_sector_race.html      animated bars: birth rate by sector, Germany vs EU-27, 2021-2024
-2. insight4_sector_bubbles.html   animated bubbles: birth rate vs death rate per sector
+2. insight4_sector_bubbles.html   animated bubbles: birth rate vs death rate per sector, Germany
+   insight4_sector_bubbles_eu.html  the same for the EU-27
 3. insight4_sector_explorer.html  pick a sector from a menu and see its trend 2021-2024
 """
 
+import math
 from pathlib import Path
 
 import numpy as np
@@ -105,10 +107,10 @@ def load():
     return df
 
 
-def save(fig, name, autoplay=False):
-    # height follows the iframe, so the same file fits the report and the slides
+def save(fig, name, autoplay=False, size=("100%", "100%")):
+    # by default the chart fills its iframe, so the same file fits the report and the slides
     fig.write_html(FIG_DIR / name, include_plotlyjs="directory", auto_play=False,
-                   default_height="100%", default_width="100%",
+                   default_width=size[0], default_height=size[1],
                    post_script=AUTOPLAY if autoplay else None,
                    config={"displaylogo": False, "responsive": True})
 
@@ -158,85 +160,226 @@ def sector_race(df):
 
 
 # 2. Animated bubble chart -----------------------------------------------------------------
-def sector_bubbles(df):
-    piv = df.pivot_table(index=["geo", "time", "nace_r2"], columns="indic_sbs",
-                         values="value").reset_index()
-    flags = df.pivot_table(index=["geo", "time", "nace_r2"], columns="indic_sbs",
-                           values="flag", aggfunc="first").reset_index()
-    piv = piv.merge(flags[["geo", "time", "nace_r2", "ENT_DTHR_PC"]]
-                    .rename(columns={"ENT_DTHR_PC": "death_flag"}), on=["geo", "time", "nace_r2"])
-    max_n = piv.groupby("geo")["ENT_NR"].max()
+# Label placement for the bubble chart. The chart has a fixed size (REF), so the
+# labels can be placed in pixels and never overlap, in the report or on a slide.
+REF = dict(width=820, height=660, l=70, r=215, t=105, b=200)
+MAIN = {"C", "Q", "D", "R"}          # sectors the text talks about: shown in bold
+LIM = 18.5
+MAX_BUBBLE = 38                      # diameter in px of the biggest bubble
 
-    def traces(year, first=False):
-        out = []
-        for geo in ["DE", "EU27_2020"]:
-            for group, (codes, color) in GROUPS.items():
-                s = piv[(piv["geo"] == geo) & (piv["time"] == year) & piv["nace_r2"].isin(codes)]
-                s = s.set_index("nace_r2").reindex(codes)
-                net = s["ENT_BRTHR_PC"] - s["ENT_DTHR_PC"]
-                out.append(go.Scatter(
-                    x=s["ENT_BRTHR_PC"], y=s["ENT_DTHR_PC"], mode="markers+text",
-                    name=group, legendgroup=group, showlegend=(geo == "DE"),
-                    visible=(geo == "DE") if first else None,
-                    text=[SHORT[c] for c in codes], textposition="top center",
-                    textfont=dict(size=10, color=INK_2),
-                    marker=dict(size=s["ENT_NR"], sizemode="area", sizemin=6,
-                                sizeref=2 * max_n[geo] / (48 ** 2), color=color,
-                                opacity=0.78, line=dict(color="white", width=1.5)),
-                    customdata=np.stack([s["ENT_NR"].fillna(0), net,
-                                         [flag_text(f) if isinstance(f, str) else ""
-                                          for f in s["death_flag"]]], axis=-1),
-                    hovertemplate=f"<b>%{{text}}</b> ({GEO[geo]}, {year})"
-                                  "<br>Opened: <b>%{x:.1f}%</b>   Closed: <b>%{y:.1f}%</b>"
-                                  "<br>Net change: <b>%{customdata[1]:+.1f} points</b>"
-                                  "<br>Active businesses: %{customdata[0]:,.0f}"
-                                  "<br>%{customdata[2]}<extra></extra>"))
-        return out
 
-    fig = go.Figure(data=traces(YEARS[0], first=True),
-                    frames=[go.Frame(data=traces(y), name=str(y)) for y in YEARS])
+def text_box(label, bold):
+    w = len(label) * (7.4 if bold else 6.3) + 6
+    return w, 16
 
-    # background: the "more closures" zone above the diagonal
-    lim = 18.5
-    fig.add_shape(type="path", path=f"M 0 0 L {lim} {lim} L 0 {lim} Z",
-                  fillcolor="rgba(209,73,91,0.07)", line_width=0, layer="below")
-    fig.add_shape(type="line", x0=0, y0=0, x1=lim, y1=lim,
-                  line=dict(color=INK_2, width=1.3, dash="dot"), layer="below")
-    fig.add_annotation(x=2.2, y=17.3, text="<b>Shrinking</b><br>more closed than opened",
-                       showarrow=False, font=dict(color=DE_COLOR, size=13), align="left",
-                       xanchor="left")
-    fig.add_annotation(x=17.8, y=1.5, text="<b>Growing</b><br>more opened than closed",
-                       showarrow=False, font=dict(color="#3C8D7A", size=13), align="right",
-                       xanchor="right")
 
-    n = len(GROUPS)
-    geo_buttons = [
-        dict(label="Germany", method="update",
-             args=[{"visible": [True] * n + [False] * n}]),
-        dict(label="EU-27", method="update",
-             args=[{"visible": [False] * n + [True] * n}]),
+def place_labels(points):
+    """points: list of dicts with code, x, y, r (radius px). Returns {code: (ax, ay)}."""
+    pw = REF["width"] - REF["l"] - REF["r"]
+    ph = REF["height"] - REF["t"] - REF["b"]
+    sx, sy = pw / LIM, ph / LIM
+    for p in points:
+        p["px"] = REF["l"] + p["x"] * sx
+        p["py"] = REF["t"] + (LIM - p["y"]) * sy
+    # areas to keep free: the "Shrinking" and "Growing" notes
+    boxes = [(REF["l"] + 50, REF["t"], REF["l"] + 230, REF["t"] + 36),
+             (REF["l"] + pw - 190, REF["t"] + ph - 40, REF["l"] + pw, REF["t"] + ph)]
+
+    def hits_box(b):
+        return any(not (b[2] < o[0] or b[0] > o[2] or b[3] < o[1] or b[1] > o[3]) for o in boxes)
+
+    def hits_bubble(b, skip=None):
+        for q in points:
+            if q is skip:
+                continue
+            cx = min(max(q["px"], b[0]), b[2])
+            cy = min(max(q["py"], b[1]), b[3])
+            if (cx - q["px"]) ** 2 + (cy - q["py"]) ** 2 < (q["r"] + 2) ** 2:
+                return True
+        return False
+
+    def line_hits(p, tx, ty):
+        # leader line from bubble edge to label must not cross other labels
+        for t in [i / 10 for i in range(2, 10)]:
+            x, y = p["px"] + (tx - p["px"]) * t, p["py"] + (ty - p["py"]) * t
+            if any(o[0] < x < o[2] and o[1] < y < o[3] for o in boxes):
+                return True
+        return False
+
+    def overlap(b1, b2):
+        w = min(b1[2], b2[2]) - max(b1[0], b2[0])
+        h = min(b1[3], b2[3]) - max(b1[1], b2[1])
+        return max(0, w) * max(0, h)
+
+    def bubble_overlap(b):
+        total = 0
+        for q in points:
+            cx = min(max(q["px"], b[0]), b[2])
+            cy = min(max(q["py"], b[1]), b[3])
+            d = math.hypot(cx - q["px"], cy - q["py"])
+            total += max(0, q["r"] + 3 - d)
+        return total
+
+    def crossings(p, tx, ty):
+        n = 0
+        for t in [i / 12 for i in range(2, 11)]:
+            x, y = p["px"] + (tx - p["px"]) * t, p["py"] + (ty - p["py"]) * t
+            n += sum(o[0] < x < o[2] and o[1] < y < o[3] for o in boxes)
+        return n
+
+    out = {}
+    order = sorted(points, key=lambda p: (p["code"] not in MAIN, -p["r"]))
+    angles = list(range(0, 360, 15))
+    for p in order:
+        w, h = text_box(SHORT[p["code"]], p["code"] in MAIN)
+        best, best_score = None, float("inf")
+        for dist in [3, 10, 18, 28, 40, 54, 70, 88, 108, 130, 155, 185, 220]:
+            for a in angles:
+                rad = math.radians(a)
+                dx, dy = math.cos(rad), -math.sin(rad)
+                reach = p["r"] + dist
+                cx = p["px"] + dx * (reach + w / 2 * abs(dx))
+                cy = p["py"] + dy * (reach + h / 2 * abs(dy))
+                b = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+                if b[0] < REF["l"] + 2 or b[2] > REF["l"] + pw - 2 or b[1] < REF["t"] or b[3] > REF["t"] + ph:
+                    continue
+                score = (sum(overlap(b, o) for o in boxes) * 50 + bubble_overlap(b) * 400
+                         + crossings(p, cx, cy) * 300 + dist * 1.0
+                         + (0 if a in (0, 180) else 4))  # slight preference for left/right
+                if score < best_score:
+                    best, best_score = (cx, cy, b), score
+            if best_score < 1e6 and best_score <= dist + 4:  # clean spot found at this distance
+                break
+        boxes.append(best[2])
+        out[p["code"]] = (best[0] - p["px"], best[1] - p["py"])
+    return out
+
+
+def bubble_annotations(s, max_n):
+    """Static notes plus one label (with a thin leader line) per sector.
+
+    Plotly updates annotations by position when it animates, so every frame must have
+    the same annotations in the same order with all settings given. Sectors without
+    data get an invisible placeholder."""
+    notes = [
+        dict(x=2.2, y=17.6, xref="x", yref="y", text="<b>Shrinking</b><br>more closed than opened",
+             showarrow=False, font=dict(color=DE_COLOR, size=13), align="left", xanchor="left",
+             yanchor="top", visible=True),
+        dict(x=17.9, y=0.4, xref="x", yref="y", text="<b>Growing</b><br>more opened than closed",
+             showarrow=False, font=dict(color="#3C8D7A", size=13), align="right", xanchor="right",
+             yanchor="bottom", visible=True),
     ]
+    known = s.dropna(subset=["ENT_BRTHR_PC", "ENT_DTHR_PC"])
+    pts = [dict(code=c, x=row["ENT_BRTHR_PC"], y=row["ENT_DTHR_PC"],
+                r=max(4, MAX_BUBBLE / 2 * math.sqrt(row["ENT_NR"] / max_n)))
+           for c, row in known.iterrows()]
+    offsets = place_labels(pts)
+    by_code = {p["code"]: p for p in pts}
+    labels = []
+    for code in SHORT:  # fixed order
+        if code not in by_code:
+            labels.append(dict(x=0, y=0, xref="x", yref="y", ax=0, ay=0, axref="pixel",
+                               ayref="pixel", text=" ", showarrow=False, visible=False))
+            continue
+        p = by_code[code]
+        ax, ay = offsets[code]
+        main = code in MAIN
+        far = math.hypot(ax, ay) > p["r"] + 30
+        labels.append(dict(
+            x=p["x"], y=p["y"], xref="x", yref="y", ax=ax, ay=ay, axref="pixel", ayref="pixel",
+            text=f"<b>{SHORT[code]}</b>" if main else SHORT[code],
+            font=dict(size=12 if main else 10.5, color=INK if main else INK_2),
+            showarrow=True, arrowhead=0, arrowwidth=0.8,
+            arrowcolor="rgba(91,100,112,0.55)" if far else "rgba(0,0,0,0)",
+            standoff=p["r"], xanchor="center", yanchor="middle", visible=True))
+    return notes, labels
+
+
+def sector_bubbles(df, geo, filename, title):
+    name = GEO[geo]
+    de = df[df["geo"] == geo]
+    piv = de.pivot_table(index=["time", "nace_r2"], columns="indic_sbs", values="value")
+    flags = de.pivot_table(index=["time", "nace_r2"], columns="indic_sbs", values="flag",
+                           aggfunc="first")
+    max_n = piv["ENT_NR"].max()
+
+    def frame(year):
+        traces = []
+        s_all = piv.loc[year]
+        for group, (codes, color) in GROUPS.items():
+            s = s_all.reindex(codes)
+            net = s["ENT_BRTHR_PC"] - s["ENT_DTHR_PC"]
+            fl = flags.loc[year].reindex(codes)["ENT_DTHR_PC"].fillna("")
+            # sectors without data are put outside the visible area (not left empty),
+            # because empty points can leave a ghost bubble behind when plotly animates
+            missing = s["ENT_BRTHR_PC"].isna() | s["ENT_DTHR_PC"].isna()
+            xs = s["ENT_BRTHR_PC"].where(~missing, -50)
+            ys = s["ENT_DTHR_PC"].where(~missing, -50)
+            traces.append(go.Scatter(
+                x=xs, y=ys, mode="markers", name=group, cliponaxis=True,
+                hovertext=[SHORT[c] for c in codes],
+                marker=dict(size=[max(8, MAX_BUBBLE * math.sqrt(n / max_n)) if n == n else 8
+                                  for n in s["ENT_NR"]],
+                            color=color, opacity=0.8, line=dict(color="white", width=1.5)),
+                customdata=np.stack([s["ENT_NR"], net, [flag_text(f) for f in fl]], axis=-1),
+                hovertemplate=f"<b>%{{hovertext}}</b> ({name}, {year})"
+                              "<br>Opened: <b>%{x:.1f}%</b>   Closed: <b>%{y:.1f}%</b>"
+                              "<br>Net change: <b>%{customdata[1]:+.1f} points</b>"
+                              "<br>Active businesses: %{customdata[0]:,.0f}"
+                              "<br>%{customdata[2]}<extra></extra>"))
+        known = s_all.dropna(subset=["ENT_BRTHR_PC", "ENT_DTHR_PC"])
+        growing = int((known["ENT_BRTHR_PC"] > known["ENT_DTHR_PC"]).sum())
+        return traces, bubble_annotations(s_all, max_n), (growing, len(known))
+
+    parts = {}
+    for y in YEARS:
+        tr, (notes, labels), growing = frame(y)
+        count = dict(text=f"<b>{y}</b>: {growing[0]} of {growing[1]} sectors growing",
+                     xref="paper", yref="paper", x=1.02, y=0.05, xanchor="left", yanchor="middle",
+                     showarrow=False, font=dict(size=14, color=INK), visible=True)
+        parts[y] = (tr, notes + [count], labels)
+    fig = go.Figure(data=parts[YEARS[0]][0])
+
+    fig.add_shape(type="path", path=f"M 0 0 L {LIM} {LIM} L 0 {LIM} Z",
+                  fillcolor="rgba(209,73,91,0.07)", line_width=0, layer="below")
+    fig.add_shape(type="line", x0=0, y0=0, x1=LIM, y1=LIM,
+                  line=dict(color=INK_2, width=1.3, dash="dot"), layer="below")
+    play = dict(PLAY_BUTTONS, y=-0.2)
+    slider = dict(year_slider(), y=-0.2)
     fig.update_layout(
-        updatemenus=[PLAY_BUTTONS,
-                     dict(type="buttons", direction="right", x=0, xanchor="left", y=1.01,
-                          yanchor="bottom", buttons=geo_buttons, bgcolor="white", active=0)],
-        sliders=[year_slider()],
-        legend=dict(orientation="v", x=1.01, xanchor="left", y=1, yanchor="top",
-                    title_text="Sector group<br><span style='font-size:11px'>(click to hide)</span>",
-                    itemsizing="constant"),
+        updatemenus=[play], sliders=[slider],
+        legend=dict(orientation="v", x=1.02, xanchor="left", y=1, yanchor="top",
+                    title_text="Sector group", itemsizing="constant", itemclick=False,
+                    itemdoubleclick=False),
     )
-    fig.update_xaxes(range=[0, lim], ticksuffix="%", gridcolor=GRID, zeroline=False,
+    fig.update_xaxes(range=[0, LIM], ticksuffix="%", gridcolor=GRID, zeroline=False,
                      title="Opened: birth rate (% of active businesses)")
-    fig.update_yaxes(range=[0, lim], ticksuffix="%", gridcolor=GRID, zeroline=False,
+    fig.update_yaxes(range=[0, LIM], ticksuffix="%", gridcolor=GRID, zeroline=False,
+                     tickvals=list(range(2, 19, 2)), ticktext=[f"{v}%" for v in range(2, 19, 2)],
                      title="Closed: death rate (% of active businesses)")
-    layout(fig, "In 2024, every German sector moved into the shrinking zone",
-           "Each bubble is a sector. Bubble size = number of active businesses. "
-           "Switch between Germany and the EU-27.",
+    note = ("and Germany's 2023-2024 values<br>are flagged as a break in series, "
+            "so part of the 2024 jump may come from changes in how the data was collected."
+            if geo == "DE" else
+            "and 2021 death rates are partly estimated.<br>"
+            "EU-27 birth rates for Mining and Water & waste are missing for 2021.")
+    layout(fig, title,
+           f"Each bubble is a sector. Bubble size = number of active businesses. {name}, 2021-2024.",
            "Source: Eurostat, Business demography (bd_size). Death rates for 2024 are provisional, "
-           "and Germany's 2023-2024 values<br>are flagged as a break in series, "
-           "so part of the 2024 jump may come from changes in how the data was collected.", 860)
-    fig.update_layout(margin=dict(r=210))
-    save(fig, "insight4_sector_bubbles.html", autoplay=True)
+           + note, 0)
+    # the layout() helper adds the source note; put it in every frame at the same place
+    source = fig.layout.annotations[-1].to_plotly_json()
+    source.update(yshift=-165, xref="paper", yref="paper", visible=True)
+    frames = []
+    for y in YEARS:
+        tr, fixed, labels = parts[y]
+        frames.append(go.Frame(data=tr, name=str(y),
+                               layout=dict(annotations=fixed + [source] + labels)))
+    fig.frames = frames
+    fig.layout.annotations = frames[0].layout.annotations
+    fig.update_layout(margin=dict(l=REF["l"], r=REF["r"], t=REF["t"], b=REF["b"]))
+    fig.update_layout(title=dict(y=0.98), autosize=False, width=REF["width"], height=REF["height"])
+    save(fig, filename, autoplay=True,
+         size=(f"{REF['width']}px", f"{REF['height']}px"))
 
 
 # 3. Sector explorer (dropdown) ------------------------------------------------------------
@@ -294,7 +437,10 @@ if __name__ == "__main__":
     FIG_DIR.mkdir(exist_ok=True)
     df = load()
     sector_race(df)
-    sector_bubbles(df)
+    sector_bubbles(df, "DE", "insight4_sector_bubbles.html",
+                   "In 2024, every German sector moved into the shrinking zone")
+    sector_bubbles(df, "EU27_2020", "insight4_sector_bubbles_eu.html",
+                   "In the EU-27, most sectors were still growing in 2024")
     sector_explorer(df)
     print("Saved: figures/insight4_sector_race.html, figures/insight4_sector_bubbles.html, "
-          "figures/insight4_sector_explorer.html")
+          "figures/insight4_sector_bubbles_eu.html, figures/insight4_sector_explorer.html")

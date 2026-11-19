@@ -1,94 +1,95 @@
+import pandas as pd
 import plotly.graph_objects as go
 import os
 
-# Ensure the figures directory exists
 os.makedirs("figures", exist_ok=True)
 
-# 2024 Data: KfW Startup Monitor vs. Eurostat Business Demography
-categories = [
-    "KfW Startup Monitor<br>(All Founders Surveyed)",
-    "Eurostat Official Data<br>(Registered Enterprises)"
-]
+# 1. Load actual datasets
+kfw_path = "data/kfw_founders.csv" if os.path.exists("data/kfw_founders.csv") else "kfw_founders.csv"
+bd_path = "data/birth_death_by_country.csv" if os.path.exists("data/birth_death_by_country.csv") else "birth_death_by_country.csv"
 
-full_time_or_counted = [203000, 252000]  # KfW Full-time vs. Eurostat Officially Registered
-side_business_uncounted = [382000, 0]    # KfW Side Business (Nebenerwerb - mostly below EUR 22k)
+kfw = pd.read_csv(kfw_path)
+bd = pd.read_csv(bd_path)
+
+# Extract 2024 KfW numbers
+all_2024 = int(kfw[(kfw["year"] == 2024) & (kfw["type"] == "All founders")]["founders"].values[0])
+side_2024 = int(kfw[(kfw["year"] == 2024) & (kfw["type"] == "Side business")]["founders"].values[0])
+full_2024 = all_2024 - side_2024  # Derived: All founders minus Side business
+
+# Extract 2024 Eurostat Enterprise Births for Germany
+eurostat_2024 = int(bd[(bd["geo"] == "DE") & (bd["time"] == 2024) & (bd["indic_sbs"] == "ENT_BRTH_NR")]["value"].values[0])
+
+categories = [
+    "Eurostat 2024<br>(Registered Enterprises)",
+    "KfW 2024<br>(Individual Founders)"
+]
 
 fig = go.Figure()
 
-# Layer 1: Full-time / Officially Registered Businesses
+# Trace 1: Eurostat Total Registered Enterprises
 fig.add_trace(go.Bar(
-    name="Full-Time / Registered (≥ EUR 22k or Staff)",
+    name="Eurostat: Total Enterprise Births (1 firm = 1 unit)",
     x=categories,
-    y=full_time_or_counted,
+    y=[eurostat_2024, 0],
+    marker_color="#4a7c59",
+    text=[f"{eurostat_2024:,}<br>(Total Enterprises)", ""],
+    textposition="inside",
+    insidetextanchor="middle",
+    textfont=dict(color="white", size=12.5, family="Arial"),
+    hovertemplate="<b>%{x}</b><br>Unit: Legal Enterprise (e.g., 3 co-founders = 1 enterprise)<br>Count: %{y:,}<br><i>Flag: b (break in series)</i><extra></extra>"
+))
+
+# Trace 2: KfW Full-time Founders
+fig.add_trace(go.Bar(
+    name="KfW: Full-Time Founders (derived)",
+    x=categories,
+    y=[0, full_2024],
     marker_color="#1f4e78",
-    text=["203k<br>(34.7% Full-time)", "252k<br>(100% Counted)"],
+    text=["", f"{full_2024:,}<br>(34.7% Full-time)"],
     textposition="inside",
     insidetextanchor="middle",
-    textfont=dict(color="white", size=12, family="Arial"),
-    hovertemplate="<b>%{x}</b><br>Category: Full-Time / Registered<br>Count: %{y:,}<extra></extra>"
+    textfont=dict(color="white", size=12.5, family="Arial"),
+    hovertemplate="<b>%{x}</b><br>Category: Full-Time Founders (each co-founder counted)<br>Count: %{y:,}<extra></extra>"
 ))
 
-# Layer 2: Side Businesses (Mostly excluded from Eurostat due to the EUR 22k revenue rule)
+# Trace 3: KfW Side Business Founders
 fig.add_trace(go.Bar(
-    name="Side Businesses / Nebenerwerb (< EUR 22k)",
+    name="KfW: Side-Business Founders / Nebenerwerb",
     x=categories,
-    y=side_business_uncounted,
+    y=[0, side_2024],
     marker_color="#e07a5f",
-    text=["382k<br>(65.3% Side Business)", ""],
+    text=["", f"{side_2024:,}<br>(65.3% Side)"],
     textposition="inside",
     insidetextanchor="middle",
-    textfont=dict(color="white", size=12, family="Arial"),
-    hovertemplate="<b>%{x}</b><br>Category: Side Business (Nebenerwerb)<br>Count: %{y:,}<br><i>Excluded from Eurostat if revenue < EUR 22,000/yr</i><extra></extra>"
+    textfont=dict(color="white", size=12.5, family="Arial"),
+    hovertemplate="<b>%{x}</b><br>Category: Side-Business Founders (each co-founder counted)<br>Count: %{y:,}<extra></extra>"
 ))
 
-# Total annotations above each bar
-fig.add_annotation(
-    x=0, y=585000,
-    text="<b>Total: 585,000</b>",
-    showarrow=False,
-    yshift=12,
-    font=dict(size=13, color="#1f4e78")
-)
+# Total labels above each bar
+for x_idx, y_val, label in [
+    (0, eurostat_2024, f"<b>Total: {eurostat_2024:,}</b>"),
+    (1, all_2024, f"<b>Total: {all_2024:,}</b>")
+]:
+    fig.add_annotation(
+        x=x_idx, y=y_val,
+        text=label,
+        showarrow=False,
+        yshift=12,
+        font=dict(size=13, color="#222222")
+    )
 
-fig.add_annotation(
-    x=1, y=252000,
-    text="<b>Total: 252,000</b>",
-    showarrow=False,
-    yshift=12,
-    font=dict(size=13, color="#1f4e78")
-)
-
-# Callout box placed cleanly in the empty space above the Eurostat bar
-fig.add_annotation(
-    x=0.36, y=420000,
-    ax=1.0, ay=420000,
-    xref="x", yref="y", axref="x", ayref="y",
-    text="<b>~333k Missing Start-ups</b><br>Side ventures (< EUR 22k/yr)<br>aren't counted by Eurostat",
-    showarrow=True,
-    arrowhead=2,
-    arrowsize=1,
-    arrowwidth=1.5,
-    arrowcolor="#d9534f",
-    bgcolor="#fff5f5",
-    bordercolor="#e07a5f",
-    borderwidth=1,
-    borderpad=5,
-    font=dict(size=11, color="#333333")
-)
-
-# Configure responsive layout and styling (no horizontal scrollbar or clipping)
 fig.update_layout(
     barmode="stack",
     autosize=True,
     title=dict(
-        text="<b>Germany isn't starting less - it's counting less (2024)</b><br>"
-             "<span style='font-size:12px; color:#555555;'>KfW Startup Monitor vs. Eurostat Enterprise Births & the EUR 22,000 Threshold Rule</span>",
+        text="<b>Side businesses drive nearly two-thirds of German start-ups</b><br>"
+             "<span style='font-size:11.5px; color:#555555;'>Germany, 2024: KfW individual founders by activity type vs. Eurostat registered enterprise births</span>",
         x=0.01,
         y=0.95
     ),
     yaxis=dict(
-        title="New Ventures / Founders",
-        range=[0, 670000],
+        title="Count (Enterprises vs. Founders)",
+        range=[0, 680000],
         gridcolor="#eeeeee",
         tickformat=","
     ),
@@ -99,17 +100,14 @@ fig.update_layout(
         y=1.02,
         xanchor="left",
         x=0,
-        font=dict(size=11)
+        font=dict(size=10.5)
     ),
     plot_bgcolor="white",
     paper_bgcolor="white",
     font=dict(family="Arial", size=11),
-    margin=dict(t=95, b=45, l=65, r=15),
+    margin=dict(t=105, b=45, l=65, r=15),
     height=440
 )
 
-# Save as standalone HTML
 fig.write_html("figures/fig2_kfw_vs_eurostat.html", include_plotlyjs="cdn")
-
-# Render interactive figure in Quarto responsively
 fig.show(config={"responsive": True, "displayModeBar": False})
