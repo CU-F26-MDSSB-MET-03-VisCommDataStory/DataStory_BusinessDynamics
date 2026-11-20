@@ -43,7 +43,7 @@ When closures are factored in, the official picture looks even bleaker. While th
 Enterprise birth rate vs. death rate by EU country, 2024 (interactive)
 :::
 
-## Insight 2: Side Businesses Drive Nearly Two-Thirds of German Start-Ups
+## Insight 2: Side businesses
 
 While official Eurostat figures suggest low start-up activity in Germany, survey data from the **KfW-Gründungsmonitor** shows a large wave of entrepreneurial activity driven primarily by **part-time side businesses (*Nebenerwerb*)**—a segment that official enterprise birth statistics do not separately capture.
 
@@ -60,7 +60,7 @@ Source: Eurostat (bd_size, 2024; flagged as break in series) and KfW Research (2
 </p>
 
 * **Side Businesses Lead German Start-Ups:** In 2024, KfW recorded **585,000 founders** in Germany, of whom **65.3% (382,000)** started on a part-time side basis (*Nebenerwerb*), compared with **34.7% (203,000)** starting full-time.
-* **Why Official Figures Are Lower:** urostat excludes small solo ventures under Germany's **€22,000 annual revenue threshold**, leaving out most part-time micro-businesses—and does not separate full-time from side-business activity.
+* **Why Official Figures Are Lower:** Eurostat excludes small solo ventures under Germany's **€22,000 annual revenue threshold**, leaving out most part-time micro-businesses—and does not separate full-time from side-business activity.
 * **Different Counting Units:** Eurostat tracks registered legal firms (if three people co-found a single company, it counts as **one enterprise**), whereas KfW surveys individual founders (counting the same team as **three founders**)
 * **Takeaway:** Looking solely at registered enterprise births understates grassroots entrepreneurship in Germany, where nearly two in three founders begin with a side business.
 

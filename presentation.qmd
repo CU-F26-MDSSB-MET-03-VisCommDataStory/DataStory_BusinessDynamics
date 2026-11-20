@@ -5,9 +5,7 @@ author: "Pelin Kimiz, Mamata Thapa, Atul Garg, Daniel Karumanchi, Ahmet Efe Geli
 format: revealjs
 ---
 
-## The EU's biggest economy, one of its lowest business birth rates
-
-## On paper, Germany has one of the lowest business birth rates in the EU
+## Insight 1: On paper, Germany has one of the lowest business birth rates in the EU
 
 <!-- Insight 1: The official numbers (Daniel) -->
 
