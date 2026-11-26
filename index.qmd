@@ -174,7 +174,6 @@ python scripts/get_data.py
 python scripts/pitch_charts.py
 python scripts/insight2_chart.py
 python scripts/insight3.py
-python scripts/insight4_sectors.py
 python scripts/insight4_interactive.py
 quarto render
 ```
