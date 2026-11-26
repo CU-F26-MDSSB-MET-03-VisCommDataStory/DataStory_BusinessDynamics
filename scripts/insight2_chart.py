@@ -57,7 +57,7 @@ fig.add_trace(go.Bar(
     name="KfW: Side-Business Founders / Nebenerwerb",
     x=categories,
     y=[0, side_2024],
-    marker_color="#e07a5f",
+    marker_color="#5b9bd5",
     text=["", f"{side_2024:,}<br>(65.3% Side)"],
     textposition="inside",
     insidetextanchor="middle",
