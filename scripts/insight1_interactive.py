@@ -1,5 +1,5 @@
 """
-Insight 1: The official numbers — Germany's birth rate gap (Interactive)
+Insight 1: The official numbers, Germany's birth rate gap (interactive)
 Owner: Daniel Karumanchi
 
 Reads:  data/birth_death_by_country.csv
@@ -10,64 +10,34 @@ Saves:  figures/insight1_interactive_ranking.html
 from pathlib import Path
 
 import pandas as pd
-# pyrefly: ignore[missing-import]
 import plotly.graph_objects as go
+
+from pitch_charts import EU27
 
 DATA_PATH = Path("data/birth_death_by_country.csv")
 FIG_DIR = Path("figures")
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
-# Use local plotly.min.js if it exists in figures/ (matches _quarto.yml), else CDN
-PLOTLY_JS = "plotly.min.js" if (FIG_DIR / "plotly.min.js").exists() else "cdn"
-
 # Consistent team palette
-COLOR_DE = "#3c00ff"      # Red for Germany / Birth rate
-COLOR_EU = "#002feb"      # Blue for EU-27
+COLOR_DE = "#D1495B"      # Red for Germany
+COLOR_EU = "#1D86C9"      # Blue for EU-27
+COLOR_BIRTH = "#1D86C9"   # Blue for birth rate
 COLOR_PEERS = "#7fa8c9"   # Soft blue for France, Spain, Italy
 COLOR_OTHER = "#d3d3d3"   # Light grey for other EU countries
-COLOR_DEATH = "#D1495B"   # Red for Death rate / Net loss
+COLOR_DEATH = "#EB6834"   # Orange for death rate / net loss
 COLOR_POS = "#2ca02c"     # Green for Net gain
 
 
 def load_2024_data(csv_path: Path) -> pd.DataFrame:
     """Load Eurostat long-format CSV and pivot 2024 birth & death rates by country."""
     df = pd.read_csv(csv_path)
-    df_2024 = df[df["time"].astype(str).str.contains("2024")].copy()
-
-    country_col = "geo_label" if "geo_label" in df_2024.columns else "geo"
-    indic_col = "indic_sbs_label" if "indic_sbs_label" in df_2024.columns else "indic_sbs"
-
-    df_2024["indicator_type"] = "other"
-    df_2024.loc[
-        df_2024[indic_col].astype(str).str.contains("birth|born", case=False, na=False),
-        "indicator_type",
-    ] = "birth_rate"
-    df_2024.loc[
-        df_2024[indic_col].astype(str).str.contains("death|closure", case=False, na=False),
-        "indicator_type",
-    ] = "death_rate"
-
-    filtered = df_2024[df_2024["indicator_type"] != "other"].copy()
-    filtered["value"] = pd.to_numeric(filtered["value"], errors="coerce")
-
-    pivoted = (
-        filtered.pivot_table(
-            index=country_col,
-            columns="indicator_type",
-            values="value",
-            aggfunc="first",
-        )
-        .reset_index()
-        .rename(columns={country_col: "country"})
-    )
-
-    pivoted["country"] = pivoted["country"].replace(
-        {"European Union - 27 countries (from 2020)": "EU-27"}
-    )
-    pivoted = pivoted.dropna(subset=["birth_rate"]).copy()
-    if "death_rate" in pivoted.columns:
-        pivoted["net_rate"] = pivoted["birth_rate"] - pivoted["death_rate"]
-    return pivoted
+    df = df[df["geo"].isin(list(EU27) + ["EU27_2020"]) & (df["time"] == 2024)
+            & df["indic_sbs"].isin(["ENT_BRTHR_PC", "ENT_DTHR_PC"])]
+    d = df.pivot_table(index="geo", columns="indic_sbs", values="value").reset_index()
+    d = d.rename(columns={"ENT_BRTHR_PC": "birth_rate", "ENT_DTHR_PC": "death_rate"})
+    d["country"] = d["geo"].map(EU27).fillna("EU-27")
+    d["net_rate"] = d["birth_rate"] - d["death_rate"]
+    return d[["country", "birth_rate", "death_rate", "net_rate"]]
 
 
 def get_bar_colors(countries: pd.Series, metric: str) -> list[str]:
@@ -75,7 +45,7 @@ def get_bar_colors(countries: pd.Series, metric: str) -> list[str]:
     colors = []
     for c in countries.astype(str):
         if c in ("Germany", "DE"):
-            colors.append(COLOR_DE if metric != "death_rate" else COLOR_DEATH)
+            colors.append(COLOR_DE)
         elif "EU" in c:
             colors.append(COLOR_EU)
         elif c in ("France", "Spain", "Italy"):
@@ -91,13 +61,9 @@ def make_interactive_ranking(df: pd.DataFrame) -> None:
     d_death = df.dropna(subset=["death_rate"]).sort_values("death_rate", ascending=True)
     d_net = df.dropna(subset=["net_rate"]).sort_values("net_rate", ascending=True)
 
-    eu_row = df[df["country"].str.contains("EU", na=False)]
-    eu_birth = float(eu_row["birth_rate"].iloc[0]) if not eu_row.empty else 10.4
-    eu_death = (
-        float(eu_row["death_rate"].iloc[0])
-        if not eu_row.empty and "death_rate" in eu_row
-        else None
-    )
+    eu = df[df["country"] == "EU-27"].iloc[0]
+    eu_birth, eu_death = eu["birth_rate"], eu["death_rate"]
+    de_birth = df.loc[df["country"] == "Germany", "birth_rate"].iloc[0]
 
     fig = go.Figure()
 
@@ -159,7 +125,7 @@ def make_interactive_ranking(df: pd.DataFrame) -> None:
             "args": [
                 {"visible": [True, False, False]},
                 {
-                    "title": "Official Eurostat numbers: Germany's 2024 birth rate (7.8%) trails the EU-27 (10.4%)",
+                    "title": f"Official Eurostat numbers: Germany's 2024 birth rate ({de_birth:.1f}%) trails the EU-27 ({eu_birth:.1f}%)",
                     "xaxis.title": "Enterprise birth rate (% of active enterprises, 2024)",
                     "shapes": [
                         {
@@ -224,7 +190,7 @@ def make_interactive_ranking(df: pd.DataFrame) -> None:
 
     fig.update_layout(
         title={
-            "text": "Official Eurostat numbers: Germany's 2024 birth rate (7.8%) trails the EU-27 (10.4%)",
+            "text": f"Official Eurostat numbers: Germany's 2024 birth rate ({de_birth:.1f}%) trails the EU-27 ({eu_birth:.1f}%)",
             "x": 0.01,
             "font": {"size": 15},
         },
@@ -257,13 +223,13 @@ def make_interactive_ranking(df: pd.DataFrame) -> None:
             "gridcolor": "#eeeeee",
         },
         yaxis={"title": "", "automargin": True},
-        plot_bgcolor="white",
-        paper_bgcolor="white",
+        plot_bgcolor="#FBF8F3",
+        paper_bgcolor="#FBF8F3",
         height=780,
         margin={"l": 140, "r": 50, "t": 110, "b": 100},
         annotations=[
             {
-                "text": "Source: Eurostat (bd_size), 2024. Blue/Red = Germany; light blue = France, Spain, Italy; dark grey = EU-27. Germany 2024 is a break in series.",
+                "text": "Source: Eurostat (bd_size), 2024. Germany = red; EU-27 = blue; France, Spain, Italy = light blue. Germany 2024 is a break in series.",
                 "xref": "paper",
                 "yref": "paper",
                 "x": 0,
@@ -277,7 +243,7 @@ def make_interactive_ranking(df: pd.DataFrame) -> None:
     )
 
     out_path = FIG_DIR / "insight1_interactive_ranking.html"
-    fig.write_html(out_path, include_plotlyjs=PLOTLY_JS, full_html=True)
+    fig.write_html(out_path, include_plotlyjs="directory", full_html=True)
     print(f"Saved {out_path}")
 
 
@@ -312,7 +278,7 @@ def make_interactive_dumbbell(df: pd.DataFrame) -> None:
             y=d["country"],
             mode="markers",
             name="Birth rate (new openings)",
-            marker={"color": COLOR_DE, "size": 10},
+            marker={"color": COLOR_BIRTH, "size": 10},
             customdata=d[["net_rate"]],
             hovertemplate=(
                 "<b>%{y}</b><br>"
@@ -354,8 +320,8 @@ def make_interactive_dumbbell(df: pd.DataFrame) -> None:
         },
         yaxis={"title": "", "automargin": True},
         legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "left", "x": 0},
-        plot_bgcolor="white",
-        paper_bgcolor="white",
+        plot_bgcolor="#FBF8F3",
+        paper_bgcolor="#FBF8F3",
         height=760,
         margin={"l": 140, "r": 40, "t": 90, "b": 100},
         annotations=[
@@ -374,7 +340,7 @@ def make_interactive_dumbbell(df: pd.DataFrame) -> None:
     )
 
     out_path = FIG_DIR / "insight1_interactive_dumbbell.html"
-    fig.write_html(out_path, include_plotlyjs=PLOTLY_JS, full_html=True)
+    fig.write_html(out_path, include_plotlyjs="directory", full_html=True)
     print(f"Saved {out_path}")
 
 

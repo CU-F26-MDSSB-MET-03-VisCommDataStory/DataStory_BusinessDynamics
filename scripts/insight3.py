@@ -143,7 +143,7 @@ def survival_dots(df):
                  + [show([v], years_text(v[1]), 0) for v in later]),
         ],
     )
-    fig.write_html(FIG_DIR / "insight3_dots.html", include_plotlyjs="directory",
+    fig.write_html(FIG_DIR / "insight3_dots.html", include_plotlyjs="directory", auto_play=False,
                    config={"displaylogo": False})
 
 

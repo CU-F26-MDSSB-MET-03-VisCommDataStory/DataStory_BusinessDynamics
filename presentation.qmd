@@ -1,45 +1,69 @@
 ---
 title: "Germany's business dynamism"
-subtitle: "Fewer start-ups, more closures?"
+subtitle: "Starting less, or counting less?"
 author: "Pelin Kimiz, Mamata Thapa, Atul Garg, Daniel Karumanchi, Ahmet Efe Gelibolu"
-format: revealjs
+format:
+  revealjs:
+    preload-iframes: false
 ---
 
-## Insight 1: On paper, Germany has one of the lowest business birth rates in the EU
+## On the EU map, Germany stays pale
 
-<!-- Insight 1: The official numbers (Daniel) -->
+<!-- Hook: Daniel -->
 
-<iframe src="figures/insight1_interactive_ranking.html" width="100%" height="580" style="border:none;"></iframe>
+:::: {.columns}
 
-::: {.notes}
-Let's start with what the official Eurostat numbers say. Germany is the EU's largest economy, yet in 2024 only 7.8 percent of its active businesses were newly born, compared with 10.4 percent for the EU-27. If we switch to net balance, closures even outpaced openings in Germany. On paper, it looks like Germany is losing its start-up spirit—which brings us to the question Efe and Pelin will look at next: is Germany really starting fewer businesses, or is it just counting fewer?
+::: {.column width="68%"}
+<iframe data-src="figures/insight1_map.html" width="1050" height="760" style="border:none; max-width:none; max-height:none; transform:scale(0.66); transform-origin:top left;"></iframe>
 :::
 
-## Insight 2: Side businesses drive most German start-ups
+::: {.column width="32%"}
+<div style="font-size: 0.74em; margin-top: 1.0em; line-height: 1.4;">
 
-<!-- Pelin -->
+* **Darker** = more new businesses
+
+* **Germany** (red border): 7.8% in 2024
+
+* **EU-27:** 10.4%
+
+* **2021 to 2024:** Germany is always among the 5 lowest of 27
+
+<p style="font-size: 0.85em; color: #666666; margin-top: 1.1em;">
+<em>Source: Eurostat bd_size. Germany 2024: break in series.</em>
+</p>
+
+</div>
+:::
+
+::::
+
+::: {.notes}
+This map shows how many new businesses each EU country had, as a share of all its businesses. Darker means more new businesses. Germany, with the red border, is one of the palest countries. Press Play: from 2021 to 2024 it stays pale in every year. In 2024 it was 7.8 percent, against 10.4 percent for the EU-27. Hover over any country to see its number.
+:::
+
+## Only two EU countries start fewer new businesses than Germany
+
+<!-- Hook: Daniel -->
 
 :::: {.columns}
 
 ::: {.column width="64%"}
-```{python}
-#| echo: false
-#| warning: false
-exec(open("scripts/insight2_chart.py", encoding="utf-8").read())
-```
+<iframe data-src="figures/insight1_interactive_ranking.html" width="1050" height="790" style="border:none; max-width:none; max-height:none; transform:scale(0.62); transform-origin:top left;"></iframe>
 :::
 
 ::: {.column width="36%"}
 <div style="font-size: 0.74em; margin-top: 1.0em; line-height: 1.4;">
 
-* **Side Businesses Dominate (2024):** **65.3% (382,000)** of KfW's **585,000 founders** started as a part-time side business (*Nebenerwerb*), vs. **34.7% (203,000)** full-time.
+* **Germany 2024:** 7.8% of active businesses were new
 
-* **Why Official Figures Are Lower:** Eurostat excludes small solo ventures under Germany's **€22,000 annual revenue threshold**, leaving out most part-time micro-businesses.
+* **EU-27 2024:** 10.4%, a gap of 2.6 percentage points
 
-* **Different Counting Units:** Eurostat tracks registered legal firms (3 co-founders = **1 enterprise**), whereas KfW surveys individual founders (3 co-founders = **3 founders**).
+* **Rank:** only Austria (6.3%) and Denmark (7.2%) are lower
+
+* **Closures:** 10.2% in Germany, more than the 7.8% openings
 
 <p style="font-size: 0.85em; color: #666666; margin-top: 1.1em;">
-<em>Source: Eurostat (2024, flag: break in series) & KfW-Gründungsmonitor 2026 (full-time derived as total minus side business).</em>
+<em>Source: Eurostat bd_size. Germany 2024: break in series, closure rates provisional.</em>
 </p>
 
 </div>
@@ -48,37 +72,79 @@ exec(open("scripts/insight2_chart.py", encoding="utf-8").read())
 ::::
 
 
-## Insight 3: New German businesses survive their first year less often than before
-
-<iframe src="figures/insight3_dots.html" width="1050" height="760" style="border:none; transform:scale(0.7); transform-origin:top left;"></iframe>
-
 ::: {.notes}
-Each dot is one of 100 new businesses, grey dots closed. Press the first Play: in the EU, 81 out of 100 survive their first year every time. In Germany it goes from 81 for businesses founded in 2021, to 79 for 2022 and 77 for 2023. The empty red circles are the extra closures compared with the EU. Then press the second Play: of the businesses founded in 2021, 67 were still active after 2 years in Germany and 66 in the EU, and after 3 years 58 and 57. So the ones that make it through the first year do as well as in the EU. Germany's 2024 values are marked as a break in series.
+Let's start with what the official Eurostat numbers say. Germany is the EU's largest economy, yet in 2024 only 7.8 percent of its active businesses were newly born, compared with 10.4 percent for the EU-27. Only two EU countries had a lower rate. If we switch to the death rate, we see that in Germany more businesses closed than opened in 2024. On paper, it looks like Germany is losing its start-up spirit. But is this the whole story? Atul looks at the sectors first.
 :::
 
-## Insight 4: Germany starts fewer businesses than the EU in almost every sector
+## Germany is below the EU in every sector
 
-<!-- Insight 4: Sectors (Atul) -->
+<!-- Atul -->
 
-<iframe src="figures/insight4_sector_race.html" width="100%" height="600" style="border:none;"></iframe>
+:::: {.columns}
 
-::: {.notes}
-Press Play to show 2021 to 2024. Red is Germany, blue is the EU. Germany is lower in all 16 sectors in 2024. The biggest gaps are in manufacturing, 3.8 percent against 7.5 percent, and in health and social work, 4.2 against 9.0 percent. Hover over a bar to show the exact gap.
+::: {.column width="64%"}
+<iframe data-src="figures/insight4_sector_race.html" width="1050" height="880" style="border:none; max-width:none; max-height:none; transform:scale(0.58); transform-origin:top left;"></iframe>
 :::
 
-## Every German sector shrank in 2024
+::: {.column width="36%"}
+<div style="font-size: 0.74em; margin-top: 1.0em; line-height: 1.4;">
 
+* **2024:** Germany is below the EU in all 16 sectors
+
+* **Biggest gaps:** admin and support services 10.5% vs 16.0%, transport 8.4% vs 13.8%, health 4.2% vs 9.0%
+
+* **2021 to 2024:** Germany is above the EU in only 3 of 62 sector-years
+
+<p style="font-size: 0.85em; color: #666666; margin-top: 1.1em;">
+<em>Source: Eurostat bd_size, NACE sections. Germany vs EU-27.</em>
+</p>
+
+</div>
+:::
+
+::::
+
+
+::: {.notes}
+Press Play to show 2021 to 2024. Red is Germany, blue is the EU. Germany is lower in all 16 sectors in 2024. The biggest gaps are in administrative and support services, 10.5 percent against 16.0 percent, transport and storage, 8.4 against 13.8, and health and social work, 4.2 against 9.0. Hover over a bar to show the exact gap.
+:::
+
+## In 2024, more businesses closed than opened in every German sector
+
+:::: {.columns}
+
+::: {.column width="64%"}
 ::: {.panel-tabset}
 
 ### Germany
 
-<iframe src="figures/insight4_sector_bubbles.html" width="900" height="680" style="border:none; transform:scale(0.74); transform-origin:top left;"></iframe>
+<iframe data-src="figures/insight4_sector_bubbles.html" width="1050" height="680" style="border:none; max-width:none; max-height:none; transform:scale(0.6); transform-origin:top left;"></iframe>
 
 ### EU-27
 
-<iframe src="figures/insight4_sector_bubbles_eu.html" width="900" height="680" style="border:none; transform:scale(0.74); transform-origin:top left;"></iframe>
+<iframe data-src="figures/insight4_sector_bubbles_eu.html" width="1050" height="680" style="border:none; max-width:none; max-height:none; transform:scale(0.6); transform-origin:top left;"></iframe>
 
 :::
+:::
+
+::: {.column width="36%"}
+<div style="font-size: 0.74em; margin-top: 1.0em; line-height: 1.4;">
+
+* **Sectors with more openings than closures in Germany:** 9 (2021), 12 (2022), 9 (2023), 0 (2024)
+
+* **EU-27 2024:** 12 of 16 sectors still had more openings
+
+* **Largest net losses 2024:** energy 5.5, arts 4.3, trade 3.7 percentage points
+
+<p style="font-size: 0.85em; color: #666666; margin-top: 1.1em;">
+<em>Source: Eurostat bd_size. 2024 closure rates provisional, Germany 2023 and 2024: break in series.</em>
+</p>
+
+</div>
+:::
+
+::::
+
 
 ```{=html}
 <script>
@@ -94,14 +160,108 @@ setInterval(function () {
 ```
 
 ::: {.notes}
-Each bubble is a sector. Bubbles in the red area had more closures than openings. Press Play: in 2021 and 2023, more than half of the sectors were growing. In 2024, all of them are in the red area. The main sectors are in bold, and you can hover over any bubble for its numbers. Then click the EU-27 tab: in the EU, 12 of 16 sectors were still growing in 2024. Careful: the 2024 death rates are provisional and Germany's data has a break in series, so part of this jump may come from the data.
+Each bubble is a sector. Bubbles in the red area had more closures than openings. Press Play: in 2021 and 2023, more than half of the sectors were growing. In 2024, all of them are in the red area. Then click the EU-27 tab: in the EU, 12 of 16 sectors were still growing in 2024. Careful: the 2024 death rates are provisional and Germany's data has a break in series, so part of this jump may come from the data. Fewer businesses start, but do the ones that start at least survive?
 :::
 
-## Insight 5: France's start-up lead is made of one-person firms
+## Fewer new German businesses make it through their first year
+
+<!-- Mamata -->
+
+:::: {.columns}
+
+::: {.column width="64%"}
+<iframe data-src="figures/insight3_dots.html" width="1050" height="760" style="border:none; max-width:none; max-height:none; transform:scale(0.62); transform-origin:top left;"></iframe>
+:::
+
+::: {.column width="36%"}
+<div style="font-size: 0.74em; margin-top: 1.0em; line-height: 1.4;">
+
+* **Survive year 1, Germany:** 80.8% (founded 2021), 78.8% (2022), 77.2% (2023)
+
+* **EU-27:** 81.2%, 80.5%, 80.5%
+
+* **After 3 years (founded 2021):** Germany 57.8%, EU-27 57.2%
+
+* **2024 rank:** Germany 7th-lowest of 27 in year 1
+
+<p style="font-size: 0.85em; color: #666666; margin-top: 1.1em;">
+<em>Source: Eurostat bd_size, survival rate. Germany 2024 values: break in series.</em>
+</p>
+
+</div>
+:::
+
+::::
+
+
+::: {.notes}
+Each dot is one of 100 new businesses, grey dots closed. Press the first Play: in the EU, 81 out of 100 survive their first year every time. In Germany it goes from 81 for businesses founded in 2021, to 79 for 2022 and 77 for 2023. The empty red circles are the extra closures compared with the EU. Then press the second Play: of the businesses founded in 2021, 67 were still active after 2 years in Germany and 66 in the EU, and after 3 years 58 and 57. So the ones that make it through the first year do as well as in the EU. Germany's 2024 values are marked as a break in series. So far everything says Germany has fewer new businesses. But is that the full picture?
+:::
+
+## A survey counts many more people starting a business
+
+<!-- Pelin -->
+
+:::: {.columns}
+
+::: {.column width="64%"}
+<iframe data-src="figures/fig2_kfw_vs_eurostat.html" width="100%" height="460" style="border:none;"></iframe>
+:::
+
+::: {.column width="36%"}
+<div style="font-size: 0.74em; margin-top: 1.0em; line-height: 1.4;">
+
+* **KfW 2024:** 585,000 founders, **65.3% (382,000)** as a side business (*Nebenerwerb*), 203,000 full-time.
+
+* **Eurostat 2024:** 252,090 new businesses.
+
+* **Who is counted:** Germany's register includes a business only with at least **22,000 euros turnover** a year or with employees. Many small side businesses may not be counted.
+
+* **Different units:** 3 co-founders are **1 enterprise** for Eurostat but **3 founders** for KfW.
+
+<p style="font-size: 0.85em; color: #666666; margin-top: 1.1em;">
+<em>Sources: KfW-Gründungsmonitor 2026, Eurostat bd_size and metadata for Germany. Full-time 2024 = total minus side business.</em>
+</p>
+
+</div>
+:::
+
+::::
+
+::: {.notes}
+KfW asks people every year whether they started a business. In 2024, 585,000 people did, and almost two out of three started it as a side business next to their job. Eurostat counted 252,090 new businesses in the same year. We cannot subtract the two, because KfW counts people and Eurostat counts businesses. But the gap is large, and one reason may be the register rule: a German business is only on the register with at least 22,000 euros turnover or with employees. So what happens if we compare only businesses that every country counts? Efe shows this.
+:::
+
+## France's start-up lead is made of one-person firms
 
 <!-- Efe -->
 
-<iframe src="figures/insight5_country_births.html" width="100%" height="600" style="border:none;"></iframe>
+:::: {.columns}
+
+::: {.column width="64%"}
+<iframe data-src="figures/insight5_country_births.html" width="1050" height="600" style="border:none; max-width:none; max-height:none; transform:scale(0.62); transform-origin:top left;"></iframe>
+:::
+
+::: {.column width="36%"}
+<div style="font-size: 0.74em; margin-top: 1.0em; line-height: 1.4;">
+
+* **New businesses 2024:** France 799,108, Germany 252,090
+
+* **In France,** 729,836 of them have no employees
+
+* **With employees:** Germany 95,174, Spain 75,479, France 69,272, Italy 57,680
+
+* **Per 1,000 residents:** Spain 1.55, Germany 1.14, France 1.01, Italy 0.98
+
+<p style="font-size: 0.85em; color: #666666; margin-top: 1.1em;">
+<em>Source: Eurostat bd_size and demo_gind. Germany 2024: break in series.</em>
+</p>
+
+</div>
+:::
+
+::::
+
 
 ::: {.notes}
 France starts more than three times as many businesses as Germany: 799,000 against 252,000 in 2024. But 730,000 of the French ones are one-person firms with no employees. Click "Only firms with employees": now Germany is first with 95,000, ahead of Spain (75,000), France (69,000) and Italy (58,000). This order is the same in every year from 2021 to 2024. Germany is also the biggest of the four countries, so click "Per 1,000 residents": Germany is second, behind Spain and ahead of France and Italy. Careful: Germany's 2024 values have a break in series.
@@ -109,12 +269,84 @@ France starts more than three times as many businesses as Germany: 799,000 again
 
 ## Germany's business register has far fewer one-person firms
 
-<iframe src="figures/insight5_size_mix.html" width="100%" height="600" style="border:none;"></iframe>
+:::: {.columns}
 
-::: {.notes}
-Why? Only 35% of the businesses on Germany's register have no employees. In the EU it is 65%, in France 74%. This fits Insight 2: a German one-person business is only counted once it makes more than 22,000 euros a year. Hover over the one-person bar: once they are counted, Germany starts one-person firms about as often as the EU (14.0 vs 13.4 new per 100 in 2024). If Germany had the EU's mix of company sizes, its 2024 birth rate would be about 10.9% instead of 7.8%, slightly above the EU's 10.4%. Move the slider: the picture is the same in every year. Not all of it is counting: France's simple micro-entrepreneur status also makes one-person firms easier to start.
+::: {.column width="64%"}
+<iframe data-src="figures/insight5_size_mix.html" width="1050" height="600" style="border:none; max-width:none; max-height:none; transform:scale(0.62); transform-origin:top left;"></iframe>
 :::
 
-## What this means
+::: {.column width="36%"}
+<div style="font-size: 0.74em; margin-top: 1.0em; line-height: 1.4;">
+
+* **Businesses with no employees:** Germany 35%, EU-27 65%, France 74%
+
+* **New one-person firms per 100:** Germany 14.0, EU-27 13.4
+
+* **With the EU's size mix,** Germany's birth rate would be about 10.9% instead of 7.8%
+
+* **France:** about 64% of new businesses in 2024 were micro-entrepreneurs
+
+<p style="font-size: 0.85em; color: #666666; margin-top: 1.1em;">
+<em>Sources: Eurostat bd_size, INSEE Première No. 2037. Rate with EU size mix is our calculation.</em>
+</p>
+
+</div>
+:::
+
+::::
+
+
+::: {.notes}
+Why? Only 35% of the businesses on Germany's register have no employees. In the EU it is 65%, in France 74%. This fits what Pelin showed: a German one-person business is only counted once it makes at least 22,000 euros a year. Hover over the one-person bar: once they are counted, Germany starts one-person firms about as often as the EU (14.0 vs 13.4 new per 100 in 2024). If Germany had the EU's mix of company sizes, its 2024 birth rate would be about 10.9% instead of 7.8%, slightly above the EU's 10.4%. Move the slider: the picture is the same in every year. Not all of it is counting: France's simple micro-entrepreneur status also makes one-person firms easier to start.
+:::
+
+## Starting less, or counting less?
+
+:::: {.columns}
+
+::: {.column width="60%"}
+<iframe data-src="figures/conclusion_rank.html" width="1050" height="600" style="border:none; max-width:none; max-height:none; transform:scale(0.58); transform-origin:top left;"></iframe>
+:::
+
+::: {.column width="40%"}
+<div style="font-size: 0.72em; margin-top: 0.6em; line-height: 1.35;">
+
+::: {.incremental}
+
+* **On paper:** 7.8% new businesses in Germany vs 10.4% in the EU-27 (2024)
+
+* **Who is counted:** Germany's register includes a business only with at least 22,000 euros turnover or with employees
+
+* **Result:** only 35% of registered German businesses have no employees (EU-27: 65%)
+
+* **With employees only:** Germany starts more new firms than France, Spain or Italy (2021 to 2024)
+
+* **Still a concern:** fewer survive their first year (77 vs 81 of 100), and more closed than opened in 2024 (break in series, provisional)
+
+:::
+
+**Before comparing countries, check who is counted.**
+
+</div>
+:::
+
+::::
+
+::: {.notes}
+This chart sums up our story. On the left, all new businesses: Germany is last of the four big countries. On the right, only new firms with employees: Germany is first. Same data, different counting. So Germany's low start-up rate is partly a counting effect. That does not mean everything is fine: fewer new businesses survive their first year, and the 2024 closures need to be checked when Eurostat revises the data. Our message for anyone comparing countries: before you compare start-up rates, check who is counted.
+:::
 
 ## Sources
+
+<div style="font-size: 0.7em;">
+
+- Eurostat: Business demography by size class and NACE Rev. 2 activity (bd_size)
+- Eurostat: Business demography national reference metadata, Germany and France
+- Eurostat: Population change at national level (demo_gind)
+- Eurostat news: EU's GDP valued at 18.8 trillion euros in 2025 (6 August 2026)
+- KfW Research: KfW-Gründungsmonitor 2026
+- INSEE: Les créations d'entreprises en 2024, Insee Première No. 2037 (February 2025)
+
+Code, data and full report: github.com/CU-F26-MDSSB-MET-03-VisCommDataStory/DataStory_BusinessDynamics
+
+</div>

@@ -101,7 +101,7 @@ def layout(fig, title, subtitle, source, height):
 
 def load():
     df = pd.read_csv(DATA_DIR / "by_sector.csv")
-    df = df[df["is_main_section"] == True].copy()  # noqa: E712
+    df = df[df["is_main_section"]].copy()
     df["flag"] = df["flag"].fillna("")
     df["sector"] = df["nace_r2"].map(SHORT)
     return df

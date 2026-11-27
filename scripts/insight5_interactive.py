@@ -102,7 +102,9 @@ def country_births(df, pop):
     def order(col):
         return list(t.sort_values(col, ascending=False)["name"])
 
-    k = lambda x: f"{x / 1000:,.0f}k"  # noqa: E731
+    def k(x):
+        return f"{x / 1000:,.0f}k"
+
     fig = go.Figure()
     fig.add_trace(go.Bar(  # 0: firms with employees
         y=t["name"], x=t["emp"], orientation="h", name="With employees",

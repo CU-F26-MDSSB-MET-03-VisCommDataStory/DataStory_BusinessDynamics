@@ -5,11 +5,8 @@ import os
 os.makedirs("figures", exist_ok=True)
 
 # 1. Load actual datasets
-kfw_path = "data/kfw_founders.csv" if os.path.exists("data/kfw_founders.csv") else "kfw_founders.csv"
-bd_path = "data/birth_death_by_country.csv" if os.path.exists("data/birth_death_by_country.csv") else "birth_death_by_country.csv"
-
-kfw = pd.read_csv(kfw_path)
-bd = pd.read_csv(bd_path)
+kfw = pd.read_csv("data/kfw_founders.csv")
+bd = pd.read_csv("data/birth_death_by_country.csv")
 
 # Extract 2024 KfW numbers
 all_2024 = int(kfw[(kfw["year"] == 2024) & (kfw["type"] == "All founders")]["founders"].values[0])
@@ -45,7 +42,7 @@ fig.add_trace(go.Bar(
     x=categories,
     y=[0, full_2024],
     marker_color="#1f4e78",
-    text=["", f"{full_2024:,}<br>(34.7% Full-time)"],
+    text=["", f"{full_2024:,}<br>({full_2024 / all_2024:.1%} Full-time)"],
     textposition="inside",
     insidetextanchor="middle",
     textfont=dict(color="white", size=12.5, family="Arial"),
@@ -58,7 +55,7 @@ fig.add_trace(go.Bar(
     x=categories,
     y=[0, side_2024],
     marker_color="#5b9bd5",
-    text=["", f"{side_2024:,}<br>(65.3% Side)"],
+    text=["", f"{side_2024:,}<br>({side_2024 / all_2024:.1%} Side)"],
     textposition="inside",
     insidetextanchor="middle",
     textfont=dict(color="white", size=12.5, family="Arial"),
@@ -102,12 +99,12 @@ fig.update_layout(
         x=0,
         font=dict(size=10.5)
     ),
-    plot_bgcolor="white",
-    paper_bgcolor="white",
+    plot_bgcolor="#FBF8F3",
+    paper_bgcolor="#FBF8F3",
     font=dict(family="Arial", size=11),
     margin=dict(t=105, b=45, l=65, r=15),
     height=440
 )
 
-fig.write_html("figures/fig2_kfw_vs_eurostat.html", include_plotlyjs="cdn")
-fig.show(config={"responsive": True, "displayModeBar": False})
+fig.write_html("figures/fig2_kfw_vs_eurostat.html", include_plotlyjs="directory",
+               config={"responsive": True, "displayModeBar": False})

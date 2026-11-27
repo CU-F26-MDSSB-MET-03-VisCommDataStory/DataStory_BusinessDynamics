@@ -37,8 +37,8 @@ Mamata also: data scripts and repo.
 - [x] M1 Pitch
 - [x] M2 Main insight
 - [x] Data in `data/`
-- [ ] M3 Visual drafts (5 charts): 4 of 5 done (insights 1, 2, 3, 4)
-- [ ] M4 Storyboard
-- [ ] Final charts + texts
+- [x] M3 Visual drafts (5 charts)
+- [x] M4 Storyboard (see `storyboard/`)
+- [x] Final charts + texts
 - [ ] M5 Presentation
 - [ ] M6 Final report + clean repo

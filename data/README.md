@@ -1,15 +1,18 @@
 # Data files
 
-All files are created by `python scripts/get_data.py` (run from the main folder). Do not edit them by hand: re-run the script instead.
+Most files are created by `python scripts/get_data.py`, the Insight 5 files by `python scripts/insight5_data.py` (run from the main folder). Do not edit them by hand: re-run the script instead.
 
-| File | Insight | What is inside |
+| File | Used for | What is inside |
 |---|---|---|
-| `birth_death_by_country.csv` | 1 Birth rate gap | All countries, 2021-2024: birth rate, death rate, net growth, number of enterprises, births, deaths |
-| `germany_long_series.csv` | 1 / background | Germany birth and death rate 2008-2024 (two Eurostat datasets, see `source`) |
-| `kfw_founders.csv` | 2 Side businesses | KfW founder numbers 2024 and 2025 (typed in from the report) |
-| `survival.csv` | 3 Survival | % of new enterprises still active after 1-5 years, all countries |
-| `by_sector.csv` | 4 Sectors | Germany + EU-27 by sector (NACE). Use `is_main_section == True` for the broad sectors |
-| `by_size.csv` | 5 Company size | Germany + EU-27 by size: 0, 1-4, 5-9, 10+ employees |
+| `birth_death_by_country.csv` | Insight 1, Insight 4 | All countries, 2021-2024: birth rate, death rate, net growth, number of enterprises, births, deaths |
+| `by_sector.csv` | Insight 2 | Germany + EU-27 by sector (NACE). Use `is_main_section == True` for the broad sectors |
+| `survival.csv` | Insight 3 | % of new enterprises still active after 1-5 years, all countries |
+| `kfw_founders.csv` | Insight 4 | KfW founder numbers 2024 and 2025 (typed in from the report) |
+| `by_size_countries.csv` | Insight 5, conclusion | Germany, France, Spain, Italy and EU-27 by company size: 0, 1-4, 5-9, 10+ employees |
+| `population.csv` | Insight 5 | Population on 1 January, Germany, France, Spain, Italy |
+| `europe_50m.json` | Insight 1 map | Country shapes from the sane-topojson package by Plotly (MIT license), so the map works without internet |
+| `germany_long_series.csv` | pitch only | Germany birth and death rate 2008-2024 (two Eurostat datasets, see `source`) |
+| `by_size.csv` | not used in the final story | Germany + EU-27 by company size |
 
 ## Columns
 

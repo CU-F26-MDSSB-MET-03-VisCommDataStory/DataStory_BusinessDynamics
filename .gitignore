@@ -3,3 +3,4 @@
 /_site/
 /.vscode/
 air.toml
+__pycache__/
