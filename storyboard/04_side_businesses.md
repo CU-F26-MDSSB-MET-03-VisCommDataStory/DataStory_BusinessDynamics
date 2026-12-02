@@ -4,7 +4,7 @@
 
 **Story point:** A large survey (KfW-Gründungsmonitor) counts far more people starting a business in Germany than Eurostat counts new businesses. Most of them start as a side business.
 
-**Chart:** `figures/fig2_kfw_vs_eurostat.html` (script: `scripts/insight2_chart.py`)
+**Chart:** `figures/insight4_kfw_vs_eurostat.html` (script: `scripts/insight4_side_businesses.py`)
 
 ## Numbers
 

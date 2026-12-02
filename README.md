@@ -19,7 +19,6 @@ Germany is the EU's biggest economy, but in 2024 only 7.8% of its active busines
 - **KfW-Gründungsmonitor 2026**, number of people who started a business in Germany (typed in from the PDF, see `scripts/get_data.py`)
 - **INSEE, Insee Première No. 2037**, business creations in France in 2024
 - **Country shapes for the map:** `data/europe_50m.json` from the sane-topojson package by Plotly (MIT license), saved so the map works without internet
-- The older Eurostat series `bd_9bd_sz_cl_r2` (2004-2020) is downloaded by `get_data.py` and was used for the pitch, but not in the final story.
 
 Main variables: birth rate, death rate, survival rate (1 to 3 years), number of active businesses, number of new businesses.
 Breakdowns: country, year, sector (NACE), company size.
@@ -42,28 +41,32 @@ Story order and the script for each part:
 | Part | Topic | Script |
 |---|---|---|
 | Insight 1 | Official numbers | `insight1_map.py`, `insight1_interactive.py` |
-| Insight 2 | Sectors | `insight4_interactive.py` |
-| Insight 3 | Survival | `insight3.py` |
-| Insight 4 | Side businesses (KfW) | `insight2_chart.py` |
+| Insight 2 | Sectors | `insight2_sectors.py` |
+| Insight 3 | Survival | `insight3_survival.py` |
+| Insight 4 | Side businesses (KfW) | `insight4_side_businesses.py` |
 | Insight 5 | Who gets counted | `insight5_data.py`, `insight5_interactive.py` |
 | Conclusion | Rank with and without one-person firms | `conclusion_rank.py` |
 
-`pitch_charts.py` made the two pitch charts and also holds the list of EU countries used by the other scripts.
+`helpers.py` holds the list of EU-27 countries used by several scripts.
 
 ## How to run
 
 ```
-pip install pandas matplotlib requests plotly
-python scripts/get_data.py             # downloads the Eurostat data into data/
-python scripts/insight5_data.py        # downloads the extra data for insight 5
-python scripts/insight1_map.py         # insight 1 map
-python scripts/insight1_interactive.py # insight 1 charts
-python scripts/insight2_chart.py       # insight 4 chart
-python scripts/insight3.py             # insight 3 charts
-python scripts/insight4_interactive.py # insight 2 charts
-python scripts/insight5_interactive.py # insight 5 charts
-python scripts/conclusion_rank.py      # conclusion chart
+pip install pandas requests plotly
+python scripts/get_data.py                 # downloads the Eurostat and KfW data into data/
+python scripts/insight5_data.py            # downloads the extra data for insight 5
+python scripts/insight1_map.py             # insight 1 map
+python scripts/insight1_interactive.py     # insight 1 charts
+python scripts/insight2_sectors.py         # insight 2 charts
+python scripts/insight3_survival.py        # insight 3 charts
+python scripts/insight4_side_businesses.py # insight 4 chart
+python scripts/insight5_interactive.py     # insight 5 charts
+python scripts/conclusion_rank.py          # conclusion chart
 quarto preview
 ```
 
 Run the commands from the main folder of the repository. Use `quarto preview` to see the report and the slides with the interactive charts.
+
+## Note on the commit history
+
+Two commits from 19 November 2026 (`ff01759` and its merge `a5e247e`) show "Rakesh Lad" as author. They contain Mamata Thapa's Insight 3 work, pushed from a borrowed laptop.

@@ -1,9 +1,9 @@
-"""Insight 4: interactive and animated sector charts (plotly). Saved as HTML in figures/.
+"""Insight 2: interactive and animated sector charts (plotly). Saved as HTML in figures/.
 
-1. insight4_sector_race.html      animated bars: birth rate by sector, Germany vs EU-27, 2021-2024
-2. insight4_sector_bubbles.html   animated bubbles: birth rate vs death rate per sector, Germany
-   insight4_sector_bubbles_eu.html  the same for the EU-27
-3. insight4_sector_explorer.html  pick a sector from a menu and see its trend 2021-2024
+1. insight2_sector_race.html      animated bars: birth rate by sector, Germany vs EU-27, 2021-2024
+2. insight2_sector_bubbles.html   animated bubbles: birth rate vs death rate per sector, Germany
+   insight2_sector_bubbles_eu.html  the same for the EU-27
+3. insight2_sector_explorer.html  pick a sector from a menu and see its trend 2021-2024
 """
 
 import math
@@ -156,7 +156,7 @@ def sector_race(df):
            "Hover over a bar for the exact gap.<br>"
            "Germany's 2024 values are flagged as a break in series. "
            "EU-27 values for Mining and Water & waste are missing for 2021.", 900)
-    save(fig, "insight4_sector_race.html", autoplay=True)
+    save(fig, "insight2_sector_race.html", autoplay=True)
 
 
 # 2. Animated bubble chart -----------------------------------------------------------------
@@ -430,17 +430,17 @@ def sector_explorer(df):
            "Hollow dot = Eurostat flags a break in series. 2024 death rates are provisional.", 600)
     fig.update_layout(margin=dict(b=110))
     fig.layout.annotations[-1].yshift = -60
-    save(fig, "insight4_sector_explorer.html")
+    save(fig, "insight2_sector_explorer.html")
 
 
 if __name__ == "__main__":
     FIG_DIR.mkdir(exist_ok=True)
     df = load()
     sector_race(df)
-    sector_bubbles(df, "DE", "insight4_sector_bubbles.html",
+    sector_bubbles(df, "DE", "insight2_sector_bubbles.html",
                    "In 2024, every German sector moved into the shrinking zone")
-    sector_bubbles(df, "EU27_2020", "insight4_sector_bubbles_eu.html",
+    sector_bubbles(df, "EU27_2020", "insight2_sector_bubbles_eu.html",
                    "In the EU-27, most sectors were still growing in 2024")
     sector_explorer(df)
-    print("Saved: figures/insight4_sector_race.html, figures/insight4_sector_bubbles.html, "
-          "figures/insight4_sector_bubbles_eu.html, figures/insight4_sector_explorer.html")
+    print("Saved: figures/insight2_sector_race.html, figures/insight2_sector_bubbles.html, "
+          "figures/insight2_sector_bubbles_eu.html, figures/insight2_sector_explorer.html")

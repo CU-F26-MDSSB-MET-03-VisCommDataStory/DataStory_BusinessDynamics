@@ -4,11 +4,12 @@
 
 | # | Insight | Owner | Data file |
 |---|---|---|---|
-| 1 | Birth rate gap: Germany vs. EU | Daniel | `birth_death_by_country.csv` |
-| 2 | Side businesses (KfW) | Pelin | `kfw_founders.csv` |
+| 1 | Official numbers: Germany vs. EU | Daniel | `birth_death_by_country.csv` |
+| 2 | Sectors | Atul | `by_sector.csv` |
 | 3 | Survival of new businesses | Mamata | `survival.csv` |
-| 4 | Sectors | Atul | `by_sector.csv` |
-| 5 | Company size | Efe | `by_size.csv` |
+| 4 | Side businesses (KfW) | Pelin | `kfw_founders.csv` |
+| 5 | Who gets counted | Efe | `by_size_countries.csv`, `population.csv` |
+| Conclusion | Starting less, or counting less? | Mamata | `by_size_countries.csv` |
 
 Mamata also: data scripts and repo.
 
@@ -40,5 +41,5 @@ Mamata also: data scripts and repo.
 - [x] M3 Visual drafts (5 charts)
 - [x] M4 Storyboard (see `storyboard/`)
 - [x] Final charts + texts
-- [ ] M5 Presentation
+- [x] M5 Presentation (27 November)
 - [ ] M6 Final report + clean repo

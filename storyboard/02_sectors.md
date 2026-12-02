@@ -4,7 +4,7 @@
 
 **Story point:** The low birth rate is not caused by one or two weak sectors. Germany is below the EU in all 16 broad sectors.
 
-**Charts:** `figures/insight4_sector_race.html`, `figures/insight4_sector_bubbles.html`, `figures/insight4_sector_bubbles_eu.html`, `figures/insight4_sector_explorer.html` (script: `scripts/insight4_interactive.py`)
+**Charts:** `figures/insight2_sector_race.html`, `figures/insight2_sector_bubbles.html`, `figures/insight2_sector_bubbles_eu.html`, `figures/insight2_sector_explorer.html` (script: `scripts/insight2_sectors.py`)
 
 ## Numbers (Eurostat bd_size, NACE sections)
 

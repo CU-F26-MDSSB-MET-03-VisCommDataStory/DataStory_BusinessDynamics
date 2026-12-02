@@ -1,6 +1,9 @@
+"""Insight 4: KfW founders vs Eurostat new businesses in Germany, 2024."""
+
+import os
+
 import pandas as pd
 import plotly.graph_objects as go
-import os
 
 os.makedirs("figures", exist_ok=True)
 
@@ -106,5 +109,5 @@ fig.update_layout(
     height=440
 )
 
-fig.write_html("figures/fig2_kfw_vs_eurostat.html", include_plotlyjs="directory",
+fig.write_html("figures/insight4_kfw_vs_eurostat.html", include_plotlyjs="directory",
                config={"responsive": True, "displayModeBar": False})

@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 import plotly.graph_objects as go
 
-from pitch_charts import EU27, ordinal
+from helpers import EU27, ordinal
 
 DATA_DIR = Path("data")
 FIG_DIR = Path("figures")

@@ -11,8 +11,6 @@ Most files are created by `python scripts/get_data.py`, the Insight 5 files by `
 | `by_size_countries.csv` | Insight 5, conclusion | Germany, France, Spain, Italy and EU-27 by company size: 0, 1-4, 5-9, 10+ employees |
 | `population.csv` | Insight 5 | Population on 1 January, Germany, France, Spain, Italy |
 | `europe_50m.json` | Insight 1 map | Country shapes from the sane-topojson package by Plotly (MIT license), so the map works without internet |
-| `germany_long_series.csv` | pitch only | Germany birth and death rate 2008-2024 (two Eurostat datasets, see `source`) |
-| `by_size.csv` | not used in the final story | Germany + EU-27 by company size |
 
 ## Columns
 
@@ -31,5 +29,5 @@ Most files are created by `python scripts/get_data.py`, the Insight 5 files by `
 ## Things to keep in mind
 
 - A "death" only counts if the business does not come back within 2 years, so the latest year is provisional.
-- Before 2021 and from 2021 the data comes from two different datasets. Do not draw one line across 2020-2021.
+- We only use the years 2021-2024. Eurostat changed its method in 2021, so older years are not comparable.
 - Eurostat counts enterprises. KfW counts people who start a business. They are not the same thing.

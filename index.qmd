@@ -19,7 +19,7 @@ But the official numbers do not count every business. Germany's business registe
 
 ## Data
 
-We use Eurostat's business demography statistics [@eurostat_bd_size]. A business birth is a new business that did not exist before and was not created by a merger or takeover. A business death is a business that stops all activity, again not through a merger or takeover. Birth and death rates are births or deaths as a share of all active businesses. The survival rate is the share of new businesses that are still active one, two or three years later. We also use Eurostat population data [@eurostat_demo_gind] and the KfW-Gründungsmonitor, a yearly survey of people who start a business in Germany [@kfw_2026].
+We use Eurostat's business demography statistics for 2021 to 2024 [@eurostat_bd_size]. Eurostat changed its method in 2021, so we do not use earlier years. A business birth is a new business that did not exist before and was not created by a merger or takeover. A business death is a business that stops all activity, again not through a merger or takeover. Birth and death rates are births or deaths as a share of all active businesses. The survival rate is the share of new businesses that are still active one, two or three years later. We also use Eurostat population data [@eurostat_demo_gind] and the KfW-Gründungsmonitor, a yearly survey of people who start a business in Germany [@kfw_2026]. For France, we also use business creation numbers from INSEE, the French statistics office [@insee_2025].
 
 Each country builds these statistics from its own business register, and the rules for which businesses are on the register are not the same everywhere. Germany's register includes businesses with at least €22,000 turnover a year or with employees [@eurostat_meta_de]. Eurostat marks Germany's 2024 values as a break in series, and the 2024 death rates are provisional, so they may still change.
 
@@ -56,7 +56,7 @@ Enterprise birth rate vs. death rate by EU country, 2024 (interactive)
 Germany's low birth rate is not caused by just one or two weak sectors. In 2024, Germany had fewer new businesses than the EU-27 in all 16 broad sectors. Across 2021-2024, Germany was ahead of the EU in only 3 of 62 sector-year comparisons. The gap is largest in administrative and support services (10.5% vs. 16.0% in the EU-27), transport and storage (8.4% vs. 13.8%) and health and social work (4.2% vs. 9.0%). In manufacturing, only 3.8% of active businesses were new in 2024 (EU-27: 7.5%) [@eurostat_bd_size].
 
 ::: {#fig-sector-race}
-<iframe src="figures/insight4_sector_race.html" width="100%" height="880" style="border:none;"></iframe>
+<iframe src="figures/insight2_sector_race.html" width="100%" height="880" style="border:none;"></iframe>
 
 Enterprise birth rate by sector, Germany and EU-27, 2021-2024 (animated and interactive)
 :::
@@ -67,11 +67,11 @@ The balance between openings and closures changed sharply in 2024. In 2021 and i
 
 ### Germany
 
-<iframe src="figures/insight4_sector_bubbles.html" width="100%" height="680" style="border:none;"></iframe>
+<iframe src="figures/insight2_sector_bubbles.html" width="100%" height="680" style="border:none;"></iframe>
 
 ### EU-27
 
-<iframe src="figures/insight4_sector_bubbles_eu.html" width="100%" height="680" style="border:none;"></iframe>
+<iframe src="figures/insight2_sector_bubbles_eu.html" width="100%" height="680" style="border:none;"></iframe>
 
 :::
 
@@ -90,10 +90,10 @@ setInterval(function () {
 </script>
 ```
 
-The EU-27 looks different: there, 12 of the 16 sectors still had more openings than closures in 2024 (see the EU-27 tab). Death rates also went up in the EU-27 in 2024. The 2024 death rates are provisional, and Eurostat marks Germany's 2023 and 2024 values as a break in series. So part of the 2024 jump may come from changes in the data, not only from real closures. Use the menu below to look at any single sector.
+The EU-27 looks different: there, 12 of the 16 sectors still had more openings than closures in 2024 (see the EU-27 tab). Death rates also went up in the EU-27 in 2024. The 2024 death rates are provisional, and Eurostat marks Germany's 2023 and 2024 values as a break in series. So part of the 2024 jump may come from changes in the data, not only from real closures. Use the menu below to look at any single sector. Fewer businesses start in every sector, so the next question is whether the ones that do start at least survive.
 
 ::: {#fig-sector-explorer}
-<iframe src="figures/insight4_sector_explorer.html" width="100%" height="600" style="border:none;"></iframe>
+<iframe src="figures/insight2_sector_explorer.html" width="100%" height="600" style="border:none;"></iframe>
 
 Businesses opened vs. closed for one sector at a time, Germany and EU-27, 2021-2024 (interactive)
 :::
@@ -118,7 +118,7 @@ In 2024, Germany had the 7th-lowest first-year survival rate of the 27 EU countr
 Share of enterprises still active in 2024 after 1, 2 or 3 years, EU-27 countries (interactive)
 :::
 
-Eurostat marks Germany's 2024 values as a break in series, so the latest drop should be read with care.
+Eurostat marks Germany's 2024 values as a break in series, so the latest drop should be read with care. So far, all official numbers point in the same direction. The next two insights ask whether these numbers show the full picture.
 
 ## Insight 4: Side businesses
 
@@ -127,7 +127,7 @@ Eurostat marks Germany's 2024 values as a break in series, so the latest drop sh
 Official Eurostat figures suggest low start-up activity in Germany. Survey data from the **KfW-Gründungsmonitor** shows a different picture: many people start a business, most of them as a part-time side business (*Nebenerwerb*), a group that official enterprise birth statistics do not count separately [@kfw_2026].
 
 ::: {#fig-kfw-eurostat}
-<iframe src="figures/fig2_kfw_vs_eurostat.html" width="100%" height="460" style="border:none;"></iframe>
+<iframe src="figures/insight4_kfw_vs_eurostat.html" width="100%" height="460" style="border:none;"></iframe>
 
 KfW individual founders by activity type vs. Eurostat enterprise births in Germany, 2024 (interactive)
 :::
@@ -136,6 +136,8 @@ KfW individual founders by activity type vs. Eurostat enterprise births in Germa
 * **Why official figures are lower:** Germany's business register, which the Eurostat figures are based on, only includes businesses with at least €22,000 turnover a year or with employees [@eurostat_meta_de]. Many small side businesses may therefore not be counted. Eurostat also does not separate full-time from side-business activity.
 * **Different counting units:** Eurostat counts businesses (three people who start one company are **one enterprise**), while KfW counts people (the same team is **three founders**). The two numbers can be compared side by side, but not subtracted.
 * **Takeaway:** Looking only at registered business births may understate how many people in Germany start a business, since nearly two in three founders begin with a side business.
+
+If the register leaves out many small businesses, a fairer comparison is one based on businesses that every country counts.
 
 ## Insight 5: Who gets counted
 
@@ -161,7 +163,7 @@ Two cautions. According to Eurostat, Germany's 2024 values are affected by a bre
 
 ## Discussion and limitations
 
-Our results suggest that comparing business birth rates between countries can be misleading when the countries count different businesses. Germany looks weak on paper, but a large part of the gap comes from one-person businesses that are not on its register. When we look only at new businesses with employees, Germany is ahead of France, Spain and Italy.
+Our results suggest that comparing business birth rates between countries can be misleading when the countries count different businesses. Germany looks weak on paper, but a large part of the gap is linked to one-person businesses: with the EU's mix of company sizes, Germany's 2024 birth rate would be about 10.9% instead of 7.8%. When we look only at new businesses with employees, Germany is ahead of France, Spain and Italy.
 
 ::: {#fig-conclusion-rank}
 <iframe src="figures/conclusion_rank.html" width="100%" height="620" style="border:none;"></iframe>
@@ -183,14 +185,14 @@ Our data has limits:
 Run these commands from the main folder of the repository:
 
 ```
-pip install pandas matplotlib requests plotly
+pip install pandas requests plotly
 python scripts/get_data.py
 python scripts/insight5_data.py
 python scripts/insight1_map.py
 python scripts/insight1_interactive.py
-python scripts/insight2_chart.py
-python scripts/insight3.py
-python scripts/insight4_interactive.py
+python scripts/insight2_sectors.py
+python scripts/insight3_survival.py
+python scripts/insight4_side_businesses.py
 python scripts/insight5_interactive.py
 python scripts/conclusion_rank.py
 quarto render

@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 import plotly.graph_objects as go
 
-from pitch_charts import EU27
+from helpers import EU27
 
 DATA_PATH = Path("data/birth_death_by_country.csv")
 FIG_DIR = Path("figures")

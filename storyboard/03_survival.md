@@ -4,7 +4,7 @@
 
 **Story point:** Fewer new German businesses make it through their first year than before, while the EU stays the same. Those that make it do as well as in the EU.
 
-**Charts:** `figures/insight3_dots.html`, `figures/insight3_survival_ranking.html` (script: `scripts/insight3.py`)
+**Charts:** `figures/insight3_dots.html`, `figures/insight3_survival_ranking.html` (script: `scripts/insight3_survival.py`)
 
 ## Numbers (Eurostat bd_size, survival rate ENT_SRVLR_BRTH_PC)
 
